@@ -1,0 +1,107 @@
+| 🇺🇸 [en](README.md) | 🇪🇸 [es](README.es.md) | 🇮🇹 [it](README.it.md) | 🇧🇷 [pt-BR](README.pt-BR.md) | 🤖 [ai](README.ai.md) |
+|---|---|---|---|---|
+
+# 3. Receitas
+
+Passo a passo das mudanças mais comuns, com os arquivos envolvidos em cada uma.
+Os comentários do código ficam em inglês, como no resto do projeto.
+
+## Criar uma tela (cena)
+
+1. Crie `Scenes/MinhaCena.cs` herdando de `Scene`.
+2. Monte um `Menu` no construtor e receba a cena para onde voltar.
+3. Implemente `Update` (chamando `_menu.Update(Input, Services.Audio)`) e `Draw`.
+4. Abra a tela a partir de outra cena: `Services.Scenes.Switch(new MinhaCena(Services, this));`
+
+```csharp
+/// <summary>Example screen with a single button.</summary>
+public sealed class MinhaCena : Scene
+{
+    private readonly Menu _menu;
+
+    /// <summary>Builds the menu.</summary>
+    public MinhaCena(GameServices services, IScene voltar)
+        : base(services)
+    {
+        _menu = new Menu { OnBack = () => Services.Scenes.Switch(voltar) }
+            .Add(new ButtonItem(() => Text.Get("options.back"), () => Services.Scenes.Switch(voltar)));
+    }
+
+    /// <inheritdoc />
+    public override void Update(float deltaSeconds) => _menu.Update(Input, Services.Audio);
+
+    /// <inheritdoc />
+    public override void Draw(Renderer renderer) => _menu.Draw(renderer);
+}
+```
+
+## Adicionar um texto traduzido
+
+1. Adicione a chave em **todos** os arquivos de `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
+2. Use: `Text.Get("minha.chave")`, ou `Text.Format("minha.chave", valor)` para textos com `{0}`.
+3. Rode `dotnet test`. Ele falha se faltar a chave em algum idioma ou se algum texto usar
+   um caractere que as fontes não desenham (só o Latin-1 está incluído).
+4. Prefira textos curtos: as linhas de menu e os botões têm largura fixa.
+
+## Adicionar um idioma
+
+1. Copie `Content/Lang/en.json` para `Content/Lang/{codigo}.json` e traduza os valores.
+2. Registre o idioma em `Localization/LanguageCatalog.cs` (`All` e, se quiser, `FromCulture`).
+3. Se o idioma precisar de caracteres fora do Latin-1, acrescente uma `CharacterRegion` nos
+   arquivos `.spritefont` de `Content/Fonts/` e use uma fonte que tenha esses caracteres.
+
+## Adicionar uma opção
+
+1. Crie a propriedade em `Settings/GameSettings.cs` e limite o valor em `Sanitize`.
+2. Crie um método em `Scenes/GameServices.cs` que altera, aplica e salva.
+3. Adicione uma linha em `Scenes/OptionsScene.cs` (`ChoiceItem`, `SliderItem` ou `ButtonItem`).
+4. Adicione o rótulo nos arquivos de tradução.
+
+## Adicionar uma regra de arena
+
+1. Acrescente um valor ao `ArenaModifier` em `Core/ArenaModifier.cs`.
+2. Traduza esse valor em `MatchRules` no `ArenaModifiers.Apply`. Se o efeito precisar de
+   comportamento novo, crie uma regra em `MatchRules` e implemente em `Core/Match.cs`.
+3. Adicione `modifier.{Nome}` nos arquivos de tradução. Ele aparece sozinho na tela de
+   partida rápida.
+4. Para usar a regra no Torneio Universal, coloque-a no array `AlienModifiers` em
+   `Core/Tournament/Stages.cs` (do rival mais fraco ao chefe).
+5. Escreva um teste em `ModifierTests.cs`.
+
+## Ajustar a dificuldade de uma etapa
+
+Tudo fica em `Core/Tournament/Stages.cs`:
+
+- `StageCatalog.Get` define a **física** de cada etapa: velocidade e aceleração da bola,
+  tamanho das raquetes e distância até o centro, número de sets.
+- `StageCatalog.Bands` define os **rivais**: a faixa de tempo de reação, velocidade, erro de
+  mira, previsão do quique e mira na ponta, do rival mais fraco ao mais forte.
+
+Uma boa forma de conferir uma mudança é pôr "jogadores de referência" da CPU
+(`CpuProfile.Rookie`, `Challenger`, `Master`) para disputar muitas partidas contra os rivais
+da etapa num pequeno programa de console, contando as vitórias. Foi assim que os valores
+atuais foram escolhidos.
+
+## Criar uma nova personalidade de CPU
+
+Crie um `CpuProfile` com outros valores. Por exemplo, um "paredão" que reage tarde, mas
+quase nunca erra bola lenta:
+
+```csharp
+var paredao = new CpuProfile("wall", ReactionTime: 0.3f, SpeedScale: 1f, AimError: 5f, PredictsBounces: true);
+```
+
+## Adicionar um efeito sonoro
+
+1. Acrescente um valor ao `SoundCue` em `Audio/AudioService.cs`.
+2. Sintetize o som no construtor do `AudioService` com `ToneGenerator.Generate`.
+3. Toque onde fizer sentido, normalmente num handler de evento da partida:
+   `Services.Audio.Play(SoundCue.MeuSom);`
+
+## Mudar a música
+
+O `Audio/Music/MenuTheme.cs` é a partitura: acordes, melodia e bateria como listas de notas.
+Mude as notas, rode o jogo e escute. Os `MusicTests` protegem as regras de conforto (nada
+acima de Sol5, melodia na escala pentatônica).
+
+Anterior: [2. A vida de um frame](../02-game-loop/README.pt-BR.md) · Próximo: [4. Design do campeonato](../04-tournament/README.pt-BR.md)

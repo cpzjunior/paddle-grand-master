@@ -1,0 +1,75 @@
+| 🇺🇸 [en](README.md) | 🇪🇸 [es](README.es.md) | 🇮🇹 [it](README.it.md) | 🇧🇷 [pt-BR](README.pt-BR.md) | 🤖 [ai](README.ai.md) |
+|---|---|---|---|---|
+
+# Paddle Grand Master
+
+Gioco arcade per un giocatore ispirato a Pong, realizzato con MonoGame (C#/.NET). Sali dal
+Circuito Regionale al Torneo Universale affrontando rivali controllati dalla CPU, ognuno con
+il suo stile, oppure crea una partita veloce come preferisci.
+
+È anche il **primo progetto di una serie didattica** di giochi: il codice è interamente
+documentato e la [documentazione](#impara-dal-codice) spiega come e perché è costruito così.
+
+## Cosa offre il gioco
+
+- **Campionato:** Regionale (principiante) → Nazionale → Mondiale → Universale. Tabelloni da
+  8, rivali immaginari con nome, paese e stile di gioco. Ogni fase cambia la fisica, non
+  solo i rivali; il Torneo Universale porta gravità, racchette che si accorciano e doppia
+  palla. Una cerimonia con trofeo celebra ogni titolo.
+- **Partita veloce:** punti per set, numero di set, vantaggio di 2 punti, dimensione e
+  distanza delle racchette dal centro, velocità e accelerazione della palla, difficoltà
+  della CPU e regole speciali (gravità forte, doppia palla, racchette ridotte, caos cosmico).
+- **Opzioni:** 5 lingue (English, Português, Español, Italiano, Deutsch); volume generale,
+  della musica e degli effetti; tastiera, mouse o gamepad; schermo intero; 4 temi di colore;
+  colore della racchetta; e un interruttore per gli effetti di movimento.
+- **Nessun file audio:** effetti e musica del menu sono sintetizzati dal codice.
+
+## Requisiti
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- Windows, Linux o macOS (MonoGame DesktopGL)
+
+## Come eseguirlo
+
+```bash
+dotnet run --project src/PaddleGrandMaster
+dotnet test
+```
+
+Alla prima compilazione, il progetto ripristina gli strumenti di contenuto di MonoGame
+(`.config/dotnet-tools.json`) e genera i font.
+
+## Come giocare
+
+| | Tastiera | Mouse | Gamepad |
+|---|---|---|---|
+| Muovere la racchetta | W/S o frecce | Muovere su e giù | Levetta sinistra o croce direzionale |
+| Menu | Frecce, Invio, Esc | Passaggio del cursore, clic, rotellina | Croce direzionale, A, B |
+| Pausa | Esc o P | — | Start |
+| Schermo intero | F11 o Alt+Invio | — | — |
+
+Il controllo si sceglie in **Opzioni**. L'angolo di uscita dipende dal punto della racchetta
+in cui la palla colpisce: colpisci con il bordo per tiri angolati.
+
+Nelle build Debug, **F9** vince e **F10** perde la partita in corso, utile per esplorare le
+fasi successive ([dettagli](docs/04-tournament/README.it.md#modalità-debug)). Per
+ricominciare la carriera, usa **Azzera carriera** nella schermata del campionato.
+
+## Impara dal codice
+
+| Capitolo | Cosa imparerai |
+|---|---|
+| [1. Architettura](docs/01-architecture/README.it.md) | Livelli, la regola "il Core non conosce MonoGame", pattern, confronto con le applicazioni aziendali |
+| [2. La vita di un frame](docs/02-game-loop/README.it.md) | Il game loop, passo temporale fisso, input, scene, collisione continua |
+| [3. Ricette](docs/03-how-to/README.it.md) | Creare una schermata, un testo, una lingua, un'opzione, una regola, un suono; regolare la difficoltà |
+| [4. Design del campionato](docs/04-tournament/README.it.md) | Fasi, rivali, tabellone, trofeo, modalità debug e salvataggio basato sul seme |
+| [5. Audio](docs/05-audio/README.it.md) | Come suoni e musica vengono sintetizzati senza file |
+
+Regole garantite dalla compilazione: gli avvisi sono errori, niente implicit usings, tipi
+di riferimento nullable e **documentazione XML obbligatoria** per ogni membro pubblico.
+
+## Crediti
+
+Font: [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) e Anonymous Pro
+(Mark Simonson), entrambi sotto la SIL Open Font License (vedi `src/PaddleGrandMaster/Content/Fonts`).
+Musica ed effetti sonori: originali, generati dal codice del gioco.
