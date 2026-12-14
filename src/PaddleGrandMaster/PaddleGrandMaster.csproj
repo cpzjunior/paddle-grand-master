@@ -7,6 +7,8 @@
     <PublishReadyToRun>false</PublishReadyToRun>
     <TieredCompilation>false</TieredCompilation>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Icon of the .exe file (Windows Explorer, shortcuts). -->
+    <ApplicationIcon>Icon.ico</ApplicationIcon>
     <RootNamespace>PaddleGrandMaster</RootNamespace>
     <AssemblyName>PaddleGrandMaster</AssemblyName>
 
@@ -20,6 +22,16 @@
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.6.1" />
     <PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.6.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Window and taskbar icon. MonoGame looks for resources named exactly "Icon.bmp" and
+      "Icon.ico", so the LogicalName is required (otherwise the default MonoGame icon shows).
+    -->
+    <None Remove="Icon.ico;Icon.bmp" />
+    <EmbeddedResource Include="Icon.ico" LogicalName="Icon.ico" />
+    <EmbeddedResource Include="Icon.bmp" LogicalName="Icon.bmp" />
   </ItemGroup>
 
   <ItemGroup>
