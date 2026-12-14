@@ -49,6 +49,14 @@ public interface IMatchView
     /// <summary>Returns the paddle of a side.</summary>
     /// <param name="side">Which side.</param>
     Paddle GetPaddle(Side side);
+
+    /// <summary>Boost meter of a side, from 0 (empty) to 1 (full).</summary>
+    /// <param name="side">Which side.</param>
+    float BoostMeter(Side side);
+
+    /// <summary>True if the side's next return will be boosted.</summary>
+    /// <param name="side">Which side.</param>
+    bool IsBoostArmed(Side side);
 }
 
 /// <summary>
@@ -64,6 +72,8 @@ public sealed class Match : IMatchView
     private readonly Paddle _left;
     private readonly Paddle _right;
     private readonly Ball[] _balls;
+    private readonly float[] _boostMeter = new float[2];
+    private readonly bool[] _boostArmed = new bool[2];
     private float _phaseTimer;
 
     /// <summary>Creates a match, already in the <see cref="MatchPhase.Serving"/> phase.</summary>
@@ -117,6 +127,12 @@ public sealed class Match : IMatchView
     /// <inheritdoc />
     public Paddle GetPaddle(Side side) => side == Side.Left ? _left : _right;
 
+    /// <inheritdoc />
+    public float BoostMeter(Side side) => _boostMeter[(int)side];
+
+    /// <inheritdoc />
+    public bool IsBoostArmed(Side side) => _boostArmed[(int)side];
+
     /// <summary>Advances the match by one time step.</summary>
     /// <param name="deltaSeconds">Duration of the step; the game uses a fixed 1/60 s.</param>
     /// <param name="leftCommand">What the left controller wants this step.</param>
@@ -131,6 +147,8 @@ public sealed class Match : IMatchView
         PhaseElapsed += deltaSeconds;
         _left.Apply(leftCommand, deltaSeconds, Court.Height);
         _right.Apply(rightCommand, deltaSeconds, Court.Height);
+        TryArmBoost(Side.Left, leftCommand.UseBoost);
+        TryArmBoost(Side.Right, rightCommand.UseBoost);
 
         switch (Phase)
         {
@@ -189,6 +207,40 @@ public sealed class Match : IMatchView
         }
     }
 
+    /// <summary>Arms the boost when the controller asks for it and the meter is full.</summary>
+    private void TryArmBoost(Side side, bool requested)
+    {
+        var index = (int)side;
+        if (!requested || !Rules.BoostEnabled || _boostArmed[index] || _boostMeter[index] < 1f)
+        {
+            return;
+        }
+
+        _boostArmed[index] = true;
+        _boostMeter[index] = 0f;
+        _events.Publish(new BoostArmed(side));
+    }
+
+    /// <summary>
+    /// Gives meter for a normal return: a base amount plus a bonus for hitting near the edge,
+    /// which rewards the riskier, sharper shots.
+    /// </summary>
+    private void ChargeBoost(Side side, float offset)
+    {
+        if (!Rules.BoostEnabled)
+        {
+            return;
+        }
+
+        var index = (int)side;
+        var before = _boostMeter[index];
+        _boostMeter[index] = MathF.Min(1f, before + Rules.BoostPerHit + MathF.Abs(offset) * Rules.BoostEdgeBonus);
+        if (before < 1f && _boostMeter[index] >= 1f)
+        {
+            _events.Publish(new BoostReady(side));
+        }
+    }
+
     /// <summary>Changes phase and restarts the phase clocks.</summary>
     private void SetPhase(MatchPhase phase, float timer = 0f)
     {
@@ -213,6 +265,7 @@ public sealed class Match : IMatchView
         {
             ball.Position = new Vector2(Court.CenterX, Court.CenterY);
             ball.Velocity = Vector2.Zero;
+            ball.IsBoosted = false;
         }
     }
 
@@ -323,7 +376,24 @@ public sealed class Match : IMatchView
         // The farther from the paddle center, the steeper the return: this is the player's main skill.
         var offset = Math.Clamp((yAtFace - paddle.Y) / (paddle.Height / 2f + radius), -1f, 1f);
         var angle = offset * DegreesToRadians(Rules.MaxBounceAngleDegrees);
-        var speed = MathF.Min(velocity.Length() + Rules.BallSpeedIncreasePerHit, Rules.BallMaxSpeed);
+
+        // A boosted ball comes back to its normal speed: the boost lasts a single crossing.
+        var incomingSpeed = ball.IsBoosted ? ball.SpeedBeforeBoost : velocity.Length();
+        var speed = MathF.Min(incomingSpeed + Rules.BallSpeedIncreasePerHit, Rules.BallMaxSpeed);
+        ball.IsBoosted = false;
+
+        var boosted = _boostArmed[(int)paddle.Side];
+        if (boosted)
+        {
+            _boostArmed[(int)paddle.Side] = false;
+            ball.SpeedBeforeBoost = speed;
+            ball.IsBoosted = true;
+            speed *= Rules.BoostSpeedMultiplier;
+        }
+        else
+        {
+            ChargeBoost(paddle.Side, offset);
+        }
 
         velocity = new Vector2(direction * MathF.Cos(angle), MathF.Sin(angle)) * speed;
 
@@ -335,7 +405,7 @@ public sealed class Match : IMatchView
             paddle.Shrink(Rules.PaddleShrinkPerHit, Rules.PaddleMinScale);
         }
 
-        _events.Publish(new BallHitPaddle(paddle.Side, speed, offset));
+        _events.Publish(new BallHitPaddle(paddle.Side, speed, offset, boosted));
     }
 
     /// <summary>Updates the score and decides what comes next: another serve, a set break or the end.</summary>

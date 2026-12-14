@@ -111,6 +111,9 @@ public sealed class QuickMatchSettings
     /// <summary>Opponent skill.</summary>
     public CpuDifficulty Difficulty { get; set; } = CpuDifficulty.Challenger;
 
+    /// <summary>Charged boost on or off.</summary>
+    public bool Boost { get; set; } = true;
+
     /// <summary>Special rule (gravity, double ball, shrinking paddles).</summary>
     public ArenaModifier Modifier { get; set; } = ArenaModifier.None;
 
@@ -123,6 +126,7 @@ public sealed class QuickMatchSettings
             PointsPerSet = PointsPerSet,
             SetsToWin = SetsToWin,
             WinByTwo = WinByTwo,
+            BoostEnabled = Boost,
             PaddleHeight = PaddleSize switch
             {
                 PaddleSize.Small => 80f,

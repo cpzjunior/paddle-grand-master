@@ -19,6 +19,7 @@ public sealed class QuickMatchScene : Scene
     private readonly Menu _menu;
     private readonly MenuItem _winByTwoItem;
     private readonly MenuItem _distanceItem;
+    private readonly MenuItem _boostItem;
 
     /// <summary>Builds the setup menu.</summary>
     /// <param name="services">Shared game services.</param>
@@ -34,7 +35,10 @@ public sealed class QuickMatchScene : Scene
         _distanceItem = Choice("quick.paddleDistance", Enum.GetValues<PaddleDistance>(), () => quick.PaddleDistance, v => quick.PaddleDistance = v,
             v => Text.Get($"distance.{v}"));
 
-        _menu = new Menu { Top = 120f, Width = 820f, RowHeight = 44f, TextScale = 0.9f, OnBack = GoBack }
+        _boostItem = Choice("quick.boost", OnOff, () => quick.Boost, v => quick.Boost = v,
+            v => Text.Get(v ? "options.on" : "options.off"));
+
+        _menu = new Menu { Top = 100f, Width = 820f, RowHeight = 42f, TextScale = 0.9f, OnBack = GoBack }
             .Add(new ButtonItem(() => Text.Get("quick.start"), Start))
             .Add(new SliderItem(
                 () => Text.Get("quick.pointsPerSet"),
@@ -55,6 +59,7 @@ public sealed class QuickMatchScene : Scene
                 v => Text.Get($"accel.{v}")))
             .Add(Choice("quick.difficulty", Enum.GetValues<CpuDifficulty>(), () => quick.Difficulty, v => quick.Difficulty = v,
                 v => Text.Get($"difficulty.{v}")))
+            .Add(_boostItem)
             .Add(Choice("quick.modifier", Enum.GetValues<ArenaModifier>(), () => quick.Modifier, v => quick.Modifier = v,
                 v => Text.Get($"modifier.{v}")))
             .Add(new ButtonItem(() => Text.Get("quick.back"), GoBack));
@@ -71,11 +76,12 @@ public sealed class QuickMatchScene : Scene
     public override void Draw(Renderer renderer)
     {
         Services.Backdrop.Draw(renderer);
-        CourtDrawing.DrawTitle(renderer, Text.Get("quick.title"), 30f);
+        CourtDrawing.DrawTitle(renderer, Text.Get("quick.title"), 20f);
         _menu.Draw(renderer);
 
         var help = _menu.Selected == _winByTwoItem ? Text.Get("quick.winByTwo.help")
             : _menu.Selected == _distanceItem ? Text.Get("quick.paddleDistance.help")
+            : _menu.Selected == _boostItem ? Text.Get("quick.boost.help")
             : null;
         if (help is not null)
         {

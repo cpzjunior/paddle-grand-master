@@ -49,7 +49,9 @@ public sealed class CpuController : IPaddleController
                 : EstimateIntercept(match, paddle, incoming) + _aimError - _edgeOffset;
         }
 
-        return PaddleCommand.MoveTo(_targetY.Value, _profile.SpeedScale);
+        // Arms the boost as soon as it can use it on an incoming ball.
+        var useBoost = _profile.UsesBoost && incoming is not null && match.BoostMeter(side) >= 1f && !match.IsBoostArmed(side);
+        return PaddleCommand.MoveTo(_targetY.Value, _profile.SpeedScale) with { UseBoost = useBoost };
     }
 
     /// <summary>

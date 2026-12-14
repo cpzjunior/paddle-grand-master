@@ -67,7 +67,7 @@ without being torn down while its code is still running.
 2. Asks each controller for a `PaddleCommand`: the player's (keyboard, mouse or gamepad)
    and the CPU's. Both implement `IPaddleController`.
 3. Calls `Match.Update(dt, left, right)`. The match moves paddles and balls, applies
-   gravity when the arena has it, resolves collisions and scoring, and **publishes
+   gravity when the arena has it, resolves collisions, scoring and boost meters, and **publishes
    events** (`BallHitPaddle`, `PointScored`...).
 4. The scene's event handlers play sounds and start visual effects (flash, shake, trail).
 5. When the match ends, it asks `MatchSetup.OnFinished` which scene comes next.

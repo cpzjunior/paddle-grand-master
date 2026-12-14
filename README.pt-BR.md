@@ -46,11 +46,14 @@ Na primeira compilação, o projeto restaura as ferramentas de conteúdo do Mono
 |---|---|---|---|
 | Mover a raquete | W/S ou setas | Mover para cima e para baixo | Analógico esquerdo ou direcional |
 | Menus | Setas, Enter, Esc | Passar o cursor, clicar, rolar a roda | Direcional, A, B |
+| Boost (com a barra cheia) | Espaço | Clique esquerdo | A ou X |
 | Pausar | Esc ou P | — | Start |
 | Tela cheia | F11 ou Alt+Enter | — | — |
 
 O controle é escolhido em **Opções**. O ângulo de saída depende do ponto da raquete onde a
-bola bate: rebata com a ponta para mandar bolas anguladas.
+bola bate: rebata com a ponta para mandar bolas anguladas. Cada rebatida enche a barra de
+**boost** (rebater com a ponta enche mais); cheia, ative-a e sua próxima rebatida sai bem mais
+rápida.
 
 Nas compilações Debug, **F9** vence e **F10** perde a partida atual, o que ajuda a explorar
 as etapas seguintes ([detalhes](docs/04-tournament/README.pt-BR.md#modo-debug)). Para

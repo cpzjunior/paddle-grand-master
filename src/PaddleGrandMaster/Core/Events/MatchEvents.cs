@@ -10,7 +10,16 @@ public sealed record BallServed(Side Server);
 /// <param name="Side">Whose paddle.</param>
 /// <param name="Speed">Ball speed after the hit.</param>
 /// <param name="Offset">Where the ball hit the paddle, from -1 (top edge) to 1 (bottom edge).</param>
-public sealed record BallHitPaddle(Side Side, float Speed, float Offset);
+/// <param name="Boosted">True if this return used the boost.</param>
+public sealed record BallHitPaddle(Side Side, float Speed, float Offset, bool Boosted = false);
+
+/// <summary>A side's boost meter just became full.</summary>
+/// <param name="Side">Whose meter.</param>
+public sealed record BoostReady(Side Side);
+
+/// <summary>A side armed its boost: its next return will be boosted.</summary>
+/// <param name="Side">Who armed it.</param>
+public sealed record BoostArmed(Side Side);
 
 /// <summary>A ball bounced on the top or bottom wall.</summary>
 /// <param name="Speed">Ball speed at the bounce.</param>

@@ -20,7 +20,7 @@ public static class PaddleControllerFactory
     };
 }
 
-/// <summary>W/S or arrow keys move the paddle at full speed.</summary>
+/// <summary>W/S or arrow keys move the paddle at full speed; Space arms the boost.</summary>
 public sealed class KeyboardPaddleController : IPaddleController
 {
     private readonly InputState _input;
@@ -46,11 +46,15 @@ public sealed class KeyboardPaddleController : IPaddleController
             direction += 1f;
         }
 
-        return direction == 0f ? PaddleCommand.Idle : PaddleCommand.Move(direction);
+        var command = direction == 0f ? PaddleCommand.Idle : PaddleCommand.Move(direction);
+        return command with { UseBoost = _input.Pressed(Keys.Space) };
     }
 }
 
-/// <summary>The paddle chases the cursor, still limited by the paddle's max speed (no teleporting).</summary>
+/// <summary>
+/// The paddle chases the cursor, still limited by the paddle's max speed (no teleporting);
+/// a left click arms the boost.
+/// </summary>
 public sealed class MousePaddleController : IPaddleController
 {
     private readonly InputState _input;
@@ -64,10 +68,13 @@ public sealed class MousePaddleController : IPaddleController
 
     /// <inheritdoc />
     public PaddleCommand GetCommand(IMatchView match, Side side, float deltaSeconds) =>
-        PaddleCommand.MoveTo(_input.MousePosition.Y);
+        PaddleCommand.MoveTo(_input.MousePosition.Y) with { UseBoost = _input.LeftClicked };
 }
 
-/// <summary>D-pad moves at full speed; the left stick moves proportionally to how far it is pushed.</summary>
+/// <summary>
+/// D-pad moves at full speed; the left stick moves proportionally to how far it is pushed;
+/// A or X arms the boost.
+/// </summary>
 public sealed class GamePadPaddleController : IPaddleController
 {
     private const float DeadZone = 0.2f;
@@ -81,7 +88,11 @@ public sealed class GamePadPaddleController : IPaddleController
     }
 
     /// <inheritdoc />
-    public PaddleCommand GetCommand(IMatchView match, Side side, float deltaSeconds)
+    public PaddleCommand GetCommand(IMatchView match, Side side, float deltaSeconds) =>
+        Movement() with { UseBoost = _input.Pressed(Buttons.A) || _input.Pressed(Buttons.X) };
+
+    /// <summary>Paddle movement from the D-pad or the left stick.</summary>
+    private PaddleCommand Movement()
     {
         if (_input.IsDown(Buttons.DPadUp))
         {

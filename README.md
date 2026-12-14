@@ -46,11 +46,13 @@ builds the fonts.
 |---|---|---|---|
 | Move the paddle | W/S or arrows | Move up and down | Left stick or D-pad |
 | Menus | Arrows, Enter, Esc | Hover, click, wheel | D-pad, A, B |
+| Boost (when the bar is full) | Space | Left click | A or X |
 | Pause | Esc or P | — | Start |
 | Fullscreen | F11 or Alt+Enter | — | — |
 
 Choose the control scheme in **Options**. The bounce angle depends on where the ball hits
-your paddle: hit it with the edge to send sharp shots.
+your paddle: hit it with the edge to send sharp shots. Every return charges your **boost**
+bar (edge hits charge more); when it is full, arm it and your next return flies much faster.
 
 In Debug builds, **F9** wins and **F10** loses the current match, handy for exploring the
 later stages ([details](docs/04-tournament/README.md#debug-mode)). To start the career

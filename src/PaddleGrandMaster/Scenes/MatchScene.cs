@@ -24,6 +24,7 @@ public sealed class MatchScene : Scene
     private const float FinishedDelaySeconds = 1.6f;
     private const int TrailLength = 8;
     private const int StarCount = 140;
+    private const float BoostBarWidth = 150f;
 
     private readonly MatchSetup _setup;
     private readonly EventBus _events = new();
@@ -81,6 +82,13 @@ public sealed class MatchScene : Scene
         _subscriptions.Add(_events.Subscribe<PointScored>(OnPointScored));
         _subscriptions.Add(_events.Subscribe<SetWon>(_ => Services.Audio.Play(SoundCue.SetWon)));
         _subscriptions.Add(_events.Subscribe<MatchWon>(OnMatchWon));
+        _subscriptions.Add(_events.Subscribe<BoostReady>(ready =>
+        {
+            if (ready.Side == Side.Left)
+            {
+                Services.Audio.Play(SoundCue.BoostReady);
+            }
+        }));
     }
 
     /// <inheritdoc />
@@ -154,8 +162,8 @@ public sealed class MatchScene : Scene
         CourtDrawing.DrawBounds(renderer, shake);
         CourtDrawing.DrawCenterLine(renderer, shake);
         DrawScore(renderer);
-        DrawPaddle(renderer, _match.GetPaddle(Side.Left), Services.PlayerColor, _leftFlash, shake);
-        DrawPaddle(renderer, _match.GetPaddle(Side.Right), renderer.Theme.Opponent, _rightFlash, shake);
+        DrawPaddle(renderer, _match.GetPaddle(Side.Left), Services.PlayerColor, _leftFlash, shake, _match.IsBoostArmed(Side.Left));
+        DrawPaddle(renderer, _match.GetPaddle(Side.Right), renderer.Theme.Opponent, _rightFlash, shake, _match.IsBoostArmed(Side.Right));
         DrawBalls(renderer, shake);
         DrawPhaseMessages(renderer);
 
@@ -180,8 +188,16 @@ public sealed class MatchScene : Scene
         var intensity = Math.Clamp((hit.Speed - rules.BallServeSpeed) / speedRange, 0f, 1f);
         var pan = hit.Side == Side.Left ? -0.5f : 0.5f;
 
-        // Higher pitch as the rally heats up: the audio tells the player the ball is getting faster.
-        Services.Audio.Play(SoundCue.PaddleHit, pitch: intensity * 0.7f, pan: pan);
+        if (hit.Boosted)
+        {
+            Services.Audio.Play(SoundCue.BoostShot, pan: pan);
+            Shake(7f);
+        }
+        else
+        {
+            // Higher pitch as the rally heats up: the audio tells the player the ball is getting faster.
+            Services.Audio.Play(SoundCue.PaddleHit, pitch: intensity * 0.7f, pan: pan);
+        }
 
         if (hit.Side == Side.Left)
         {
@@ -264,11 +280,53 @@ public sealed class MatchScene : Scene
         DrawSetPips(renderer, Side.Left, new Vector2(50f, 80f), 1f, playerColor);
         DrawSetPips(renderer, Side.Right, new Vector2(1230f, 80f), -1f, theme.Opponent);
 
+        if (_match.Rules.BoostEnabled)
+        {
+            DrawBoostMeter(renderer, Side.Left, 40f, playerColor);
+            DrawBoostMeter(renderer, Side.Right, 1240f - BoostBarWidth, theme.Opponent);
+        }
+
         var maxSets = _match.Rules.SetsToWin * 2 - 1;
         var setLabel = Text.Format("match.set", Math.Min(score.CurrentSetNumber, maxSets));
         var footer = _setup.Caption is null ? setLabel : $"{_setup.Caption}  ·  {setLabel}";
         renderer.DrawText(renderer.UiFont, footer, new Vector2(640f, 684f), theme.TextDim, TextAlign.Center, 0.7f);
     }
+
+    /// <summary>
+    /// Boost bar under the names. Full: it pulses, and for the player a hint shows which key
+    /// arms it. Armed: "BOOST!" until the next return.
+    /// </summary>
+    private void DrawBoostMeter(Renderer renderer, Side side, float x, Color color)
+    {
+        const float y = 100f;
+        var theme = renderer.Theme;
+        var meter = _match.BoostMeter(side);
+        var armed = _match.IsBoostArmed(side);
+        var full = meter >= 1f || armed;
+
+        renderer.FillRect(x, y, BoostBarWidth, 10f, theme.CourtLine);
+        var pulse = full ? 0.75f + 0.25f * MathF.Sin(_time * 10f) : 1f;
+        var fillColor = full ? Color.Lerp(color, theme.Accent, 0.5f) * pulse : color * 0.8f;
+        renderer.FillRect(x, y, BoostBarWidth * (armed ? 1f : meter), 10f, fillColor);
+
+        var label = armed ? Text.Get("match.boostArmed")
+            : meter >= 1f && side == Side.Left ? Text.Format("match.boostReady", Text.Get(BoostKeyHint()))
+            : null;
+        if (label is not null)
+        {
+            var labelX = side == Side.Left ? x : x + BoostBarWidth;
+            var align = side == Side.Left ? TextAlign.Left : TextAlign.Right;
+            renderer.DrawText(renderer.UiFont, label, new Vector2(labelX, y + 14f), theme.Accent, align, 0.6f);
+        }
+    }
+
+    /// <summary>Translation key of the input that arms the boost for the current control scheme.</summary>
+    private string BoostKeyHint() => Services.Settings.Control switch
+    {
+        ControlScheme.Mouse => "boost.key.mouse",
+        ControlScheme.Gamepad => "boost.key.gamepad",
+        _ => "boost.key.keyboard",
+    };
 
     /// <summary>One circle per set needed to win; filled for each set already won.</summary>
     private void DrawSetPips(Renderer renderer, Side side, Vector2 start, float direction, Color color)
@@ -281,9 +339,15 @@ public sealed class MatchScene : Scene
         }
     }
 
-    /// <summary>A paddle; it flashes white right after hitting the ball.</summary>
-    private static void DrawPaddle(Renderer renderer, Paddle paddle, Color color, float flash, Vector2 offset)
+    /// <summary>A paddle; it flashes white right after hitting the ball and glows while its boost is armed.</summary>
+    private void DrawPaddle(Renderer renderer, Paddle paddle, Color color, float flash, Vector2 offset, bool boostArmed)
     {
+        if (boostArmed)
+        {
+            var glow = 0.5f + 0.3f * MathF.Sin(_time * 12f);
+            renderer.FillRect(paddle.Left - 5f + offset.X, paddle.Top - 5f + offset.Y, paddle.Width + 10f, paddle.Height + 10f, renderer.Theme.Accent * glow);
+        }
+
         var tint = Color.Lerp(color, Color.White, flash * 0.8f);
         renderer.FillRect(paddle.Left + offset.X, paddle.Top + offset.Y, paddle.Width, paddle.Height, tint);
     }
@@ -299,10 +363,10 @@ public sealed class MatchScene : Scene
             return;
         }
 
-        var ballColor = renderer.Theme.Ball;
         for (var i = 0; i < _match.Balls.Count; i++)
         {
             var ball = _match.Balls[i];
+            var ballColor = ball.IsBoosted ? renderer.Theme.Accent : renderer.Theme.Ball;
             var trail = _trails[i];
             var index = 0;
             foreach (var position in trail)

@@ -22,6 +22,11 @@ public enum PaddleCommandMode
 /// <param name="SpeedScale">Fraction of the paddle's max speed to use (CPUs move slower than the limit).</param>
 public readonly record struct PaddleCommand(PaddleCommandMode Mode, float Value, float SpeedScale = 1f)
 {
+    /// <summary>
+    /// True on the frame the controller asks to arm the boost. Ignored unless the meter is full.
+    /// </summary>
+    public bool UseBoost { get; init; }
+
     /// <summary>A command that keeps the paddle still.</summary>
     public static PaddleCommand Idle => new(PaddleCommandMode.Idle, 0f);
 

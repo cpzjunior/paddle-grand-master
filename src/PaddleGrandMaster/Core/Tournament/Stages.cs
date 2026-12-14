@@ -51,12 +51,13 @@ public static class StageCatalog
         (float Weak, float Strong) SpeedScale,
         (float Weak, float Strong) AimError,
         float PredictsFrom,
-        (float Weak, float Strong) EdgeBias);
+        (float Weak, float Strong) EdgeBias,
+        bool UsesBoost = true);
 
     private static readonly Dictionary<TournamentStage, SkillBand> Bands = new()
     {
-        // Never predicts bounces (PredictsFrom above 1) and never aims for the edges.
-        [TournamentStage.Regional] = new((0.48f, 0.36f), (0.40f, 0.55f), (80f, 60f), 1.1f, (0f, 0f)),
+        // Never predicts bounces (PredictsFrom above 1), never aims for the edges, never uses boost.
+        [TournamentStage.Regional] = new((0.48f, 0.36f), (0.40f, 0.55f), (80f, 60f), 1.1f, (0f, 0f), UsesBoost: false),
         [TournamentStage.National] = new((0.30f, 0.20f), (0.62f, 0.80f), (48f, 34f), 0.5f, (0f, 0.25f)),
         [TournamentStage.World] = new((0.19f, 0.11f), (0.80f, 0.95f), (34f, 25f), 0f, (0.15f, 0.45f)),
         [TournamentStage.Universal] = new((0.14f, 0.08f), (0.88f, 1.00f), (30f, 22f), 0f, (0.25f, 0.55f)),
@@ -182,7 +183,8 @@ public static class StageCatalog
         Lerp(band.SpeedScale, skill),
         Lerp(band.AimError, skill),
         skill >= band.PredictsFrom,
-        Lerp(band.EdgeBias, skill));
+        Lerp(band.EdgeBias, skill),
+        band.UsesBoost);
 
     /// <summary>Linear interpolation between the weak and strong ends of a range.</summary>
     private static float Lerp((float Weak, float Strong) range, float t) =>

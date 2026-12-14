@@ -67,7 +67,7 @@ all'inizio dell'update seguente. Così una scena può chiedere il cambio a metà
 2. Chiede un `PaddleCommand` a ogni controllo: quello del giocatore (tastiera, mouse o
    gamepad) e quello della CPU. Entrambi implementano `IPaddleController`.
 3. Chiama `Match.Update(dt, sinistra, destra)`. La partita muove racchette e palle, applica
-   la gravità quando l'arena ce l'ha, risolve collisioni e punti, e **pubblica eventi**
+   la gravità quando l'arena ce l'ha, risolve collisioni, punti e barre del boost, e **pubblica eventi**
    (`BallHitPaddle`, `PointScored`...).
 4. Gli handler della scena riproducono i suoni e avviano gli effetti visivi (lampo,
    tremolio, scia).

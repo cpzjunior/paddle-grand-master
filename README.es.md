@@ -46,11 +46,14 @@ En la primera compilación, el proyecto restaura las herramientas de contenido d
 |---|---|---|---|
 | Mover la paleta | W/S o flechas | Mover arriba y abajo | Stick izquierdo o cruceta |
 | Menús | Flechas, Enter, Esc | Pasar el cursor, clic, rueda | Cruceta, A, B |
+| Boost (con la barra llena) | Espacio | Clic izquierdo | A o X |
 | Pausa | Esc o P | — | Start |
 | Pantalla completa | F11 o Alt+Enter | — | — |
 
 El control se elige en **Opciones**. El ángulo de salida depende del punto de la paleta
-donde golpea la bola: golpea con el borde para enviar tiros angulados.
+donde golpea la bola: golpea con el borde para enviar tiros angulados. Cada golpe carga la
+barra de **boost** (los golpes con el borde cargan más); llena, actívala y tu siguiente golpe
+sale mucho más rápido.
 
 En las compilaciones Debug, **F9** gana y **F10** pierde la partida actual, algo útil para
 explorar las etapas siguientes ([detalles](docs/04-tournament/README.es.md#modo-debug)).

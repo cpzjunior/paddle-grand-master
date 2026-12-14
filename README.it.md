@@ -45,11 +45,14 @@ Alla prima compilazione, il progetto ripristina gli strumenti di contenuto di Mo
 |---|---|---|---|
 | Muovere la racchetta | W/S o frecce | Muovere su e giù | Levetta sinistra o croce direzionale |
 | Menu | Frecce, Invio, Esc | Passaggio del cursore, clic, rotellina | Croce direzionale, A, B |
+| Boost (con la barra piena) | Spazio | Clic sinistro | A o X |
 | Pausa | Esc o P | — | Start |
 | Schermo intero | F11 o Alt+Invio | — | — |
 
 Il controllo si sceglie in **Opzioni**. L'angolo di uscita dipende dal punto della racchetta
-in cui la palla colpisce: colpisci con il bordo per tiri angolati.
+in cui la palla colpisce: colpisci con il bordo per tiri angolati. Ogni colpo carica la barra
+del **boost** (i colpi con il bordo caricano di più); quando è piena, attivala e il tuo
+prossimo colpo sarà molto più veloce.
 
 Nelle build Debug, **F9** vince e **F10** perde la partita in corso, utile per esplorare le
 fasi successive ([dettagli](docs/04-tournament/README.it.md#modalità-debug)). Per

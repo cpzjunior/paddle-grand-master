@@ -49,6 +49,18 @@ public sealed record MatchRules
     /// </summary>
     public float Gravity { get; init; }
 
+    /// <summary>If true, returns charge a boost meter; a full meter powers up one return.</summary>
+    public bool BoostEnabled { get; init; } = true;
+
+    /// <summary>Meter gained per return (the meter goes from 0 to 1).</summary>
+    public float BoostPerHit { get; init; } = 0.2f;
+
+    /// <summary>Extra meter for hitting with the paddle edge (scaled by how close to the edge).</summary>
+    public float BoostEdgeBonus { get; init; } = 0.15f;
+
+    /// <summary>Speed multiplier of a boosted return.</summary>
+    public float BoostSpeedMultiplier { get; init; } = 1.5f;
+
     /// <summary>Thickness of each paddle.</summary>
     public float PaddleWidth { get; init; } = 18f;
 

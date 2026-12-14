@@ -12,16 +12,18 @@ namespace PaddleGrandMaster.Core.Controllers;
 /// <param name="AimError">Random error (court units) in its estimate of where a slow ball will arrive; grows with ball speed.</param>
 /// <param name="PredictsBounces">If true, calculates where the ball will arrive after wall bounces; otherwise just follows the ball.</param>
 /// <param name="EdgeBias">0 to 1: how much it tries to hit with the paddle edge to send sharp, hard-to-return angles.</param>
+/// <param name="UsesBoost">If true, arms its boost whenever the meter is full and a ball is coming.</param>
 public sealed record CpuProfile(
     string Id,
     float ReactionTime,
     float SpeedScale,
     float AimError,
     bool PredictsBounces,
-    float EdgeBias = 0f)
+    float EdgeBias = 0f,
+    bool UsesBoost = true)
 {
     /// <summary>Beginner: slow, imprecise, only follows the ball. Meant to be beaten by first-time players.</summary>
-    public static CpuProfile Rookie { get; } = new("rookie", 0.36f, 0.55f, 58f, false);
+    public static CpuProfile Rookie { get; } = new("rookie", 0.36f, 0.55f, 58f, false, UsesBoost: false);
 
     /// <summary>Intermediate: predicts bounces, misses fast balls now and then.</summary>
     public static CpuProfile Challenger { get; } = new("challenger", 0.18f, 0.80f, 34f, true, 0.15f);

@@ -26,6 +26,12 @@ public enum SoundCue
     /// <summary>The match is won.</summary>
     MatchWon,
 
+    /// <summary>A boost meter is full.</summary>
+    BoostReady,
+
+    /// <summary>A boosted return.</summary>
+    BoostShot,
+
     /// <summary>Menu selection moved or value changed.</summary>
     MenuMove,
 
@@ -56,6 +62,8 @@ public sealed class AudioService : IDisposable
             Add(SoundCue.Score, ToneGenerator.Generate(660f, 330f, 0.25f));
             Add(SoundCue.SetWon, ToneGenerator.Generate(523f, 1046f, 0.35f));
             Add(SoundCue.MatchWon, ToneGenerator.Generate(392f, 1175f, 0.6f));
+            Add(SoundCue.BoostReady, ToneGenerator.Generate(660f, 1320f, 0.15f, Waveform.Triangle, 0.3f));
+            Add(SoundCue.BoostShot, ToneGenerator.Generate(220f, 880f, 0.18f));
             Add(SoundCue.MenuMove, ToneGenerator.Generate(520f, 520f, 0.03f, Waveform.Triangle, 0.35f));
             Add(SoundCue.MenuConfirm, ToneGenerator.Generate(660f, 990f, 0.09f, Waveform.Triangle, 0.35f));
             Add(SoundCue.MenuBack, ToneGenerator.Generate(440f, 300f, 0.08f, Waveform.Triangle, 0.35f));

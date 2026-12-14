@@ -23,4 +23,10 @@ public sealed class Ball
 
     /// <summary>Length of <see cref="Velocity"/>.</summary>
     public float Speed => Velocity.Length();
+
+    /// <summary>True while the ball travels after a boosted return.</summary>
+    public bool IsBoosted { get; internal set; }
+
+    /// <summary>Speed the ball had before the boost; restored on the next return.</summary>
+    internal float SpeedBeforeBoost { get; set; }
 }

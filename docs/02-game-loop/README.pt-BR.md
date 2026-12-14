@@ -67,7 +67,7 @@ O `MatchScene.Update` faz, nesta ordem:
 2. Pede um `PaddleCommand` a cada controle: o do jogador (teclado, mouse ou gamepad) e o da
    CPU. Os dois implementam `IPaddleController`.
 3. Chama `Match.Update(dt, esquerda, direita)`. A partida move raquetes e bolas, aplica a
-   gravidade quando a arena tem, resolve colisões e pontos, e **publica eventos**
+   gravidade quando a arena tem, resolve colisões, pontos e barras de boost, e **publica eventos**
    (`BallHitPaddle`, `PointScored`...).
 4. Os handlers da cena tocam os sons e iniciam os efeitos visuais (brilho, tremor, rastro).
 5. Quando a partida termina, pergunta ao `MatchSetup.OnFinished` qual é a próxima cena.

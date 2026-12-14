@@ -67,7 +67,7 @@ comienzo del próximo update. Así, una escena puede pedir el cambio en medio de
 2. Pide un `PaddleCommand` a cada control: el del jugador (teclado, ratón o mando) y el de la
    CPU. Ambos implementan `IPaddleController`.
 3. Llama a `Match.Update(dt, izquierda, derecha)`. La partida mueve paletas y bolas, aplica
-   la gravedad cuando la arena la tiene, resuelve colisiones y puntos, y **publica eventos**
+   la gravedad cuando la arena la tiene, resuelve colisiones, puntos y medidores de boost, y **publica eventos**
    (`BallHitPaddle`, `PointScored`...).
 4. Los handlers de la escena reproducen los sonidos e inician los efectos visuales (brillo,
    temblor, estela).
