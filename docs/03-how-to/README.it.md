@@ -103,4 +103,21 @@ var muro = new CpuProfile("wall", ReactionTime: 0.3f, SpeedScale: 1f, AimError: 
 Cambia le note, avvia il gioco e ascolta. I `MusicTests` proteggono le regole di comfort
 (niente sopra il Sol5, melodia sulla scala pentatonica).
 
+## Pubblicare una release
+
+`scripts/publish.ps1` crea i pacchetti che i giocatori scaricano. Funziona con PowerShell 7
+(Windows, Linux o macOS):
+
+1. Cambia la versione in **due** punti: `<Version>` in `PaddleGrandMaster.csproj` e
+   `GameInfo.Version` (mostrata nel menu). Lo script si ferma se non coincidono.
+2. Esegui `./scripts/publish.ps1` dalla radice del repository. Esegue i test, pubblica una
+   build Release autonoma per ogni sistema (il giocatore non ha bisogno di .NET) e comprime
+   ciascuna in `artifacts/release/<versione>/`.
+3. Crea il tag `v<versione>` su GitHub e allega gli zip alla release.
+
+I sistemi predefiniti sono `win-x64` e `linux-x64`; scegline altri con
+`-Runtimes win-x64, linux-x64, osx-arm64`. Le build Release non includono i tasti di debug
+(F9/F10). Gli zip creati su Windows perdono il permesso di esecuzione Unix, quindi su Linux
+si esegue `chmod +x PaddleGrandMaster` una volta.
+
 Precedente: [2. La vita di un frame](../02-game-loop/README.it.md) · Successivo: [4. Design del campionato](../04-tournament/README.it.md)

@@ -18,6 +18,8 @@ The game has a four-stage tournament (Regional, National, World, Universal) with
 * Game texts live in `src/PaddleGrandMaster/Content/Lang/{en,pt-BR,es,it,de}.json`; every language must have the same keys and only Latin-1 characters (enforced by tests).
 * Debug builds enable F9 (win match) and F10 (lose match) for testing the tournament.
 * Boost mechanic: returns charge a per-side meter (`MatchRules.BoostPerHit`, more for edge hits); a full meter can be armed (`PaddleCommand.UseBoost`) so the next return is `BoostSpeedMultiplier` times faster for one crossing. CPU profiles use it when `UsesBoost` is true (not Rookie, not Regional rivals).
+* Releases: `scripts/publish.ps1` (PowerShell 7) checks that the csproj `<Version>` matches `GameInfo.Version`, runs the tests and writes self-contained Release zips per runtime to `artifacts/release/<version>/`.
+* License: MIT (`LICENSE`). Contribution rules for agents: `CONTRIBUTING.ai.md`; for humans: `CONTRIBUTING.md` and its locales.
 
 ## Content Index
 

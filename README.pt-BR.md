@@ -72,6 +72,11 @@ recomeçar a carreira, use **Reiniciar carreira** na tela do campeonato.
 Regras garantidas pela compilação: warnings viram erros, sem implicit usings, tipos
 anuláveis e **documentação XML obrigatória** em todo membro público.
 
+## Contribuição e licença
+
+Contribuições são bem-vindas: veja o [CONTRIBUTING](CONTRIBUTING.pt-BR.md). O código está
+sob a [licença MIT](LICENSE).
+
 ## Créditos
 
 Fontes: [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) e Anonymous Pro

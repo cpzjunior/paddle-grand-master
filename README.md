@@ -71,6 +71,11 @@ over, use **Reset career** on the tournament screen.
 Rules enforced by the build: warnings are errors, no implicit usings, nullable reference
 types and **mandatory XML documentation** for every public member.
 
+## Contributing and license
+
+Contributions are welcome: see [CONTRIBUTING](CONTRIBUTING.md). The code is under the
+[MIT License](LICENSE).
+
 ## Credits
 
 Fonts: [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) and Anonymous Pro

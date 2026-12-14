@@ -72,6 +72,11 @@ Para empezar la carrera de nuevo, usa **Reiniciar carrera** en la pantalla del c
 Reglas garantizadas por la compilación: las advertencias son errores, sin implicit usings,
 tipos de referencia anulables y **documentación XML obligatoria** en todo miembro público.
 
+## Contribución y licencia
+
+Las contribuciones son bienvenidas: consulta el [CONTRIBUTING](CONTRIBUTING.es.md). El
+código está bajo la [licencia MIT](LICENSE).
+
 ## Créditos
 
 Fuentes: [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) y Anonymous Pro

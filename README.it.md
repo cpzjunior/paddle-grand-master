@@ -71,6 +71,11 @@ ricominciare la carriera, usa **Azzera carriera** nella schermata del campionato
 Regole garantite dalla compilazione: gli avvisi sono errori, niente implicit usings, tipi
 di riferimento nullable e **documentazione XML obbligatoria** per ogni membro pubblico.
 
+## Contributi e licenza
+
+I contributi sono benvenuti: vedi il [CONTRIBUTING](CONTRIBUTING.it.md). Il codice è sotto
+la [licenza MIT](LICENSE).
+
 ## Crediti
 
 Font: [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) e Anonymous Pro

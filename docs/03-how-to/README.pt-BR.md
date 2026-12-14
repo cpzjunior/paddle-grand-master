@@ -104,4 +104,21 @@ O `Audio/Music/MenuTheme.cs` é a partitura: acordes, melodia e bateria como lis
 Mude as notas, rode o jogo e escute. Os `MusicTests` protegem as regras de conforto (nada
 acima de Sol5, melodia na escala pentatônica).
 
+## Publicar uma release
+
+`scripts/publish.ps1` gera os pacotes que os jogadores baixam. Ele roda no PowerShell 7
+(Windows, Linux ou macOS):
+
+1. Mude a versão em **dois** lugares: `<Version>` no `PaddleGrandMaster.csproj` e
+   `GameInfo.Version` (mostrada no menu). O script para se os dois não baterem.
+2. Rode `./scripts/publish.ps1` na raiz do repositório. Ele roda os testes, publica um build
+   Release autocontido por sistema (o jogador não precisa do .NET) e compacta cada um em
+   `artifacts/release/<versão>/`.
+3. Crie a tag `v<versão>` no GitHub e anexe os zips na release.
+
+Os sistemas padrão são `win-x64` e `linux-x64`; escolha outros com
+`-Runtimes win-x64, linux-x64, osx-arm64`. Builds Release não têm as teclas de debug
+(F9/F10). Zips feitos no Windows perdem a permissão de execução do Unix, então quem joga no
+Linux roda `chmod +x PaddleGrandMaster` uma vez.
+
 Anterior: [2. A vida de um frame](../02-game-loop/README.pt-BR.md) · Próximo: [4. Design do campeonato](../04-tournament/README.pt-BR.md)
