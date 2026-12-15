@@ -79,6 +79,8 @@ sob a [licença MIT](LICENSE).
 
 ## Créditos
 
+Conceito original: [Paddle Grand Master: The World Circuit](https://github.com/cpzjunior/project-ideas/tree/main/game-concepts/beginner/paddle-grand-master-the-world-circuit), do repositório [project-ideas](https://github.com/cpzjunior/project-ideas).
+
 Fontes: [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) e Anonymous Pro
 (Mark Simonson), ambas sob a SIL Open Font License (veja `src/PaddleGrandMaster/Content/Fonts`).
 Música e efeitos sonoros: originais, gerados pelo código do jogo.

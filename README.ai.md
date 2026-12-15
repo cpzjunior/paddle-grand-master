@@ -8,6 +8,8 @@ Paddle Grand Master is a Pong-inspired single-player arcade game written in C# w
 
 The game has a four-stage tournament (Regional, National, World, Universal) with fictional CPU rivals, a customizable quick match, options for language, audio, controls, display and color themes, and sound effects and menu music synthesized in code instead of audio files.
 
+The game implements the concept "Paddle Grand Master: The World Circuit" from the project-ideas repository: https://github.com/cpzjunior/project-ideas/tree/main/game-concepts/beginner/paddle-grand-master-the-world-circuit
+
 ## Project Facts
 
 * Build and run: `dotnet run --project src/PaddleGrandMaster`. Tests: `dotnet test`.
