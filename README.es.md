@@ -7,7 +7,8 @@ Juego arcade para un jugador inspirado en Pong, hecho con MonoGame (C#/.NET). Su
 Circuito Regional al Torneo Universal enfrentando a rivales controlados por la CPU, cada uno
 con su estilo, o arma una partida rápida a tu gusto.
 
-Este es también el **primer proyecto de una serie didáctica** de juegos: el código está
+Este es también un **juego didáctico**, hecho con la skill
+[create-didactic-monogame](https://github.com/cpzjunior/skills/tree/main/game-development/create-didactic-monogame): el código está
 documentado por completo, y la [documentación](#aprende-del-código) explica cómo y por qué
 está construido así.
 

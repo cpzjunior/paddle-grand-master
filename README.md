@@ -7,7 +7,8 @@ A Pong-inspired single-player arcade game built with MonoGame (C#/.NET). Climb f
 Regional Circuit to the Universal Tournament against CPU rivals with their own styles, or
 set up a quick match exactly the way you like.
 
-This is also the **first project of a didactic series** of games: the code is fully
+This is also a **didactic game**, built with the skill
+[create-didactic-monogame](https://github.com/cpzjunior/skills/tree/main/game-development/create-didactic-monogame): the code is fully
 documented, and the [documentation](#learn-from-the-code) explains how and why it is built
 this way.
 

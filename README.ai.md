@@ -4,7 +4,7 @@ Machine-oriented semantic index for retrieval agents.
 
 ## About the Project
 
-Paddle Grand Master is a Pong-inspired single-player arcade game written in C# with MonoGame (DesktopGL, .NET 10). It is the first project of a didactic series of games, so its code is fully documented and its documentation explains design decisions, not only usage.
+Paddle Grand Master is a Pong-inspired single-player arcade game written in C# with MonoGame (DesktopGL, .NET 10). It is a didactic game built with the skill create-didactic-monogame (https://github.com/cpzjunior/skills/tree/main/game-development/create-didactic-monogame), so its code is fully documented and its documentation explains design decisions, not only usage.
 
 The game has a four-stage tournament (Regional, National, World, Universal) with fictional CPU rivals, a customizable quick match, options for language, audio, controls, display and color themes, and sound effects and menu music synthesized in code instead of audio files.
 
