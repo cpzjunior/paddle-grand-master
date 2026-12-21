@@ -25,6 +25,42 @@ documentato e la [documentazione](#impara-dal-codice) spiega come e perché è c
   colore della racchetta; e un interruttore per gli effetti di movimento.
 - **Nessun file audio:** effetti e musica del menu sono sintetizzati dal codice.
 
+## Screenshot
+
+> Le catture mostrano il gioco in portoghese; cambia la lingua in **Opzioni**.
+
+<table>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095046.png" alt="Menu principale"><br><sub>Menu principale</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Partita"><br><sub>Partita</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Palla con boost"><br><sub>Palla con boost</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095148.png" alt="Risultato della partita"><br><sub>Risultato della partita</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095159.png" alt="Schermata del campionato"><br><sub>Schermata del campionato</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095202.png" alt="Tabellone del Circuito Regionale"><br><sub>Tabellone del Circuito Regionale</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095308.png" alt="Regola dell'arena: Gravità forte"><br><sub>Regola dell'arena: Gravità forte</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Finale con caos cosmico"><br><sub>Finale con caos cosmico</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095341.png" alt="Campione del Torneo Universale"><br><sub>Campione del Torneo Universale</sub></td>
+</tr>
+</table>
+
+## Video
+
+> **Nota:** i video non hanno audio. MonoGame non espone il mix audio, quindi il registratore del gioco (F3) cattura solo l'immagine.
+
+Clicca su un'immagine per aprire il video.
+
+<table>
+<tr>
+<td align="center"><a href="docs/media/videos/video-20261221-095349.mp4"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Partita"></a><br><sub>▶ Partita</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-095508.mp4"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Doppia palla"></a><br><sub>▶ Doppia palla</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-095637.mp4"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Racchette ridotte"></a><br><sub>▶ Racchette ridotte</sub></td>
+</tr>
+</table>
+
 ## Requisiti
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
@@ -49,6 +85,8 @@ Alla prima compilazione, il progetto ripristina gli strumenti di contenuto di Mo
 | Boost (con la barra piena) | Spazio | Clic sinistro | A o X |
 | Pausa | Esc o P | — | Start |
 | Schermo intero | F11 o Alt+Invio | — | — |
+| Screenshot | F2 | — | — |
+| Registrare un video (serve ffmpeg) | F3 | — | — |
 
 Il controllo si sceglie in **Opzioni**. L'angolo di uscita dipende dal punto della racchetta
 in cui la palla colpisce: colpisci con il bordo per tiri angolati. Ogni colpo carica la barra

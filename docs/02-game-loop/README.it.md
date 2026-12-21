@@ -85,6 +85,14 @@ della racchetta durante il passo**, e dove.
                         │ ← faccia della racchetta: attraversamento rilevato, rimbalza qui
 ```
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095053.png" alt="Partita"><br><sub>Partita</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095119.png" alt="Palla con boost"><br><sub>Palla con boost</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095148.png" alt="Risultato della partita"><br><sub>Risultato della partita</sub></td>
+</tr>
+</table>
+
 ## Disegno
 
 Le scene disegnano su uno **schermo virtuale fisso di 1280x720**. `Renderer.EndFrame` lo

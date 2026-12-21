@@ -26,6 +26,40 @@ construído assim.
   raquete; e um botão para desligar os efeitos de movimento.
 - **Nenhum arquivo de som:** efeitos e música do menu são sintetizados por código.
 
+## Screenshots
+
+<table>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095046.png" alt="Menu principal"><br><sub>Menu principal</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Partida"><br><sub>Partida</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Bola com boost"><br><sub>Bola com boost</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095148.png" alt="Resultado da partida"><br><sub>Resultado da partida</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095159.png" alt="Tela do campeonato"><br><sub>Tela do campeonato</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095202.png" alt="Chaveamento do Circuito Regional"><br><sub>Chaveamento do Circuito Regional</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095308.png" alt="Regra da arena: Gravidade forte"><br><sub>Regra da arena: Gravidade forte</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Final com caos cósmico"><br><sub>Final com caos cósmico</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095341.png" alt="Campeão do Torneio Universal"><br><sub>Campeão do Torneio Universal</sub></td>
+</tr>
+</table>
+
+## Vídeos
+
+> **Nota:** os vídeos não têm som. O MonoGame não expõe a mixagem de áudio, então o gravador do jogo (F3) captura só a imagem.
+
+Clique numa imagem para abrir o vídeo.
+
+<table>
+<tr>
+<td align="center"><a href="docs/media/videos/video-20261221-095349.mp4"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Partida"></a><br><sub>▶ Partida</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-095508.mp4"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Bola dupla"></a><br><sub>▶ Bola dupla</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-095637.mp4"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Raquetes encolhem"></a><br><sub>▶ Raquetes encolhem</sub></td>
+</tr>
+</table>
+
 ## Requisitos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
@@ -50,6 +84,8 @@ Na primeira compilação, o projeto restaura as ferramentas de conteúdo do Mono
 | Boost (com a barra cheia) | Espaço | Clique esquerdo | A ou X |
 | Pausar | Esc ou P | — | Start |
 | Tela cheia | F11 ou Alt+Enter | — | — |
+| Screenshot | F2 | — | — |
+| Gravar vídeo (precisa do ffmpeg) | F3 | — | — |
 
 O controle é escolhido em **Opções**. O ângulo de saída depende do ponto da raquete onde a
 bola bate: rebata com a ponta para mandar bolas anguladas. Cada rebatida enche a barra de

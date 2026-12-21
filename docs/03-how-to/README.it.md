@@ -35,6 +35,12 @@ public sealed class MiaScena : Scene
 }
 ```
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095154.png" alt="Profilo del giocatore"><br><sub>Profilo del giocatore</sub></td>
+</tr>
+</table>
+
 ## Aggiungere un testo tradotto
 
 1. Aggiungi la chiave in **tutti** i file di `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
@@ -57,6 +63,12 @@ public sealed class MiaScena : Scene
 3. Aggiungi una riga in `Scenes/OptionsScene.cs` (`ChoiceItem`, `SliderItem` o `ButtonItem`).
 4. Aggiungi l'etichetta ai file di traduzione.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095049.png" alt="Opzioni"><br><sub>Opzioni</sub></td>
+</tr>
+</table>
+
 ## Aggiungere una regola dell'arena
 
 1. Aggiungi un valore a `ArenaModifier` in `Core/ArenaModifier.cs`.
@@ -67,6 +79,13 @@ public sealed class MiaScena : Scene
 4. Per usarla nel Torneo Universale, inseriscila nell'array `AlienModifiers` in
    `Core/Tournament/Stages.cs` (dal rivale più debole al boss).
 5. Scrivi un test in `ModifierTests.cs`.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095052.png" alt="Partita rapida personalizzabile"><br><sub>Partita rapida personalizzabile</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095308.png" alt="Regola dell'arena: Gravità forte"><br><sub>Regola dell'arena: Gravità forte</sub></td>
+</tr>
+</table>
 
 ## Regolare la difficoltà di una fase
 
@@ -132,6 +151,15 @@ che li codifica. Da sapere:
   registrazione.
 - Chiudere il gioco ferma la registrazione e lascia comunque un file riproducibile.
 
+> **Nota:** i video non hanno audio. MonoGame non espone il mix audio, quindi il registratore del gioco (F3) cattura solo l'immagine.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095046.png" alt="Menu principale"><br><sub>Menu principale</sub></td>
+<td align="center"><a href="../media/videos/video-20261221-095349.mp4"><img src="../media/images/screenshot-20261221-095053.png" alt="Partita"></a><br><sub>▶ Partita</sub></td>
+</tr>
+</table>
+
 ## Pubblicare una release
 
 `scripts/publish.ps1` crea i pacchetti che i giocatori scaricano. Funziona con PowerShell 7
@@ -142,7 +170,7 @@ che li codifica. Da sapere:
 2. Esegui `./scripts/publish.ps1` dalla radice del repository. Esegue i test, pubblica una
    build Release autonoma per ogni sistema (il giocatore non ha bisogno di .NET) e comprime
    ciascuna in `artifacts/release/<versione>/`.
-3. Crea il tag `v<versione>` su GitHub e allega gli zip alla release.
+3. Crea il tag `<versione>` (per esempio `1.1.0`, senza "v") su GitHub e allega gli zip alla release.
 
 I sistemi predefiniti sono `win-x64` e `linux-x64`; scegline altri con
 `-Runtimes win-x64, linux-x64, osx-arm64`. Le build Release non includono i tasti di debug

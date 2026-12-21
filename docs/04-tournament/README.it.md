@@ -21,6 +21,12 @@ flowchart LR
     Tabellone -->|Eliminato| Riprova[Riprova con un nuovo sorteggio]
 ```
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095159.png" alt="Schermata del campionato"><br><sub>Schermata del campionato</sub></td>
+</tr>
+</table>
+
 ## Fasi
 
 Ogni fase è un nuovo livello: i rivali migliorano **e** la fisica cambia.
@@ -40,6 +46,13 @@ ogni livello, hanno disputato centinaia di partite contro ogni fase. Un giocator
 principiante vince circa due terzi delle partite del Regionale; il Torneo Universale mette
 alla prova perfino il profilo Maestro.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095308.png" alt="Regola dell'arena: Gravità forte"><br><sub>Regola dell'arena: Gravità forte</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095336.png" alt="Finale con caos cosmico"><br><sub>Finale con caos cosmico</sub></td>
+</tr>
+</table>
+
 ## Rivali
 
 `StageCatalog.CreateRivals` crea 7 rivali per tabellone:
@@ -58,11 +71,29 @@ Eliminazione diretta con 8 partecipanti. Il giocatore è la testa di serie numer
 prima il rivale più debole e il più forte solo in finale, una curva di difficoltà naturale.
 Chi perde è eliminato e può ripetere la fase con un nuovo sorteggio.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095202.png" alt="Tabellone del Circuito Regionale"><br><sub>Tabellone del Circuito Regionale</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095328.png" alt="Tabellone del Torneo Universale"><br><sub>Tabellone del Torneo Universale</sub></td>
+</tr>
+</table>
+
 ## Cerimonia del trofeo
 
 Vincere una finale apre una schermata con trofeo e coriandoli (i coriandoli spariscono
 quando gli effetti di movimento sono disattivati). Offre **Torneo successivo**; dopo
 l'ultima fase, solo il menu principale.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095220.png" alt="Campione del Circuito Regionale"><br><sub>Campione del Circuito Regionale</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095237.png" alt="Campione del Campionato Nazionale"><br><sub>Campione del Campionato Nazionale</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095256.png" alt="Campione del Circuito Mondiale"><br><sub>Campione del Circuito Mondiale</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095341.png" alt="Campione del Torneo Universale"><br><sub>Campione del Torneo Universale</sub></td>
+</tr>
+</table>
 
 ## Modalità debug
 

@@ -83,6 +83,14 @@ asks instead **whether the path crossed the paddle face during this step**, and 
                       │ ← paddle face: crossing detected, bounce here
 ```
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095053.png" alt="Match"><br><sub>Match</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095119.png" alt="Boosted ball"><br><sub>Boosted ball</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095148.png" alt="Match result"><br><sub>Match result</sub></td>
+</tr>
+</table>
+
 ## Drawing
 
 Scenes draw on a fixed **1280x720 virtual screen**. `Renderer.EndFrame` scales it to the

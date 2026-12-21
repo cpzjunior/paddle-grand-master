@@ -19,6 +19,8 @@ The game implements the concept "Paddle Grand Master: The World Circuit" from th
 * Code, comments and XML documentation are written in English. Human documentation exists in en, es, it and pt-BR, following the `README.{locale}.md` naming pattern.
 * Game texts live in `src/PaddleGrandMaster/Content/Lang/{en,pt-BR,es,it,de}.json`; every language must have the same keys and only Latin-1 characters (enforced by tests).
 * Debug builds enable F9 (win match) and F10 (lose match) for testing the tournament.
+* F2 saves a PNG screenshot and F3 starts and stops an MP4 recording (needs ffmpeg on the PATH), in Debug and Release builds; see `docs/03-how-to`.
+* Media: in-game screenshots (PNG, 1280x720) in `docs/media/images/` and gameplay videos (MP4, H.264, 1280x720, 60 fps) in `docs/media/videos/`, shown in the README and chapters 2 to 4. The UI in them is in Portuguese. The videos have no audio track: MonoGame does not expose the mixed audio output, so the recorder captures only frames.
 * Boost mechanic: returns charge a per-side meter (`MatchRules.BoostPerHit`, more for edge hits); a full meter can be armed (`PaddleCommand.UseBoost`) so the next return is `BoostSpeedMultiplier` times faster for one crossing. CPU profiles use it when `UsesBoost` is true (not Rookie, not Regional rivals).
 * Releases: `scripts/publish.ps1` (PowerShell 7) checks that the csproj `<Version>` matches `GameInfo.Version`, runs the tests and writes self-contained Release zips per runtime to `artifacts/release/<version>/`.
 * License: MIT (`LICENSE`). Contribution rules for agents: `CONTRIBUTING.ai.md`; for humans: `CONTRIBUTING.md` and its locales.

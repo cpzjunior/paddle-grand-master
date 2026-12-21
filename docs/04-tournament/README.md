@@ -21,6 +21,12 @@ flowchart LR
     Bracket -->|Eliminated| Retry[Try again with a new draw]
 ```
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095159.png" alt="Championship screen"><br><sub>Championship screen</sub></td>
+</tr>
+</table>
+
 ## Stages
 
 Each stage is a new level: the rivals get better **and** the physics change.
@@ -38,6 +44,13 @@ belongs to quick matches.
 The difficulty was tuned by simulation: CPU "reference players" of each level played
 hundreds of matches against every stage. A beginner-level player wins about two thirds of
 the Regional matches; the Universal Tournament challenges even the Master profile.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095308.png" alt="Arena rule: Strong gravity"><br><sub>Arena rule: Strong gravity</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095336.png" alt="Final with cosmic chaos"><br><sub>Final with cosmic chaos</sub></td>
+</tr>
+</table>
 
 ## Rivals
 
@@ -57,10 +70,28 @@ Single elimination with 8 entrants. The player is seed 1: they face the weakest 
 and the strongest only in the final, a natural difficulty curve. Losing eliminates the
 player; they can try the stage again with a new draw.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095202.png" alt="Regional Circuit bracket"><br><sub>Regional Circuit bracket</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095328.png" alt="Universal Tournament bracket"><br><sub>Universal Tournament bracket</sub></td>
+</tr>
+</table>
+
 ## Trophy ceremony
 
 Winning a final opens a trophy screen with confetti (disabled when motion effects are off).
 It offers **Next tournament**; after the last stage, only the main menu.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095220.png" alt="Regional Circuit champion"><br><sub>Regional Circuit champion</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095237.png" alt="National Championship champion"><br><sub>National Championship champion</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095256.png" alt="World Circuit champion"><br><sub>World Circuit champion</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095341.png" alt="Universal Tournament champion"><br><sub>Universal Tournament champion</sub></td>
+</tr>
+</table>
 
 ## Debug mode
 

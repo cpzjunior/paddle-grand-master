@@ -35,6 +35,12 @@ public sealed class MyScene : Scene
 }
 ```
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095154.png" alt="Player profile"><br><sub>Player profile</sub></td>
+</tr>
+</table>
+
 ## Add a translated text
 
 1. Add the key to **every** file in `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
@@ -57,6 +63,12 @@ public sealed class MyScene : Scene
 3. Add a row to `Scenes/OptionsScene.cs` (`ChoiceItem`, `SliderItem` or `ButtonItem`).
 4. Add the label to the translation files.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095049.png" alt="Options"><br><sub>Options</sub></td>
+</tr>
+</table>
+
 ## Add an arena modifier
 
 1. Add a value to `ArenaModifier` in `Core/ArenaModifier.cs`.
@@ -67,6 +79,13 @@ public sealed class MyScene : Scene
 4. To use it in the Universal Tournament, put it in the `AlienModifiers` array in
    `Core/Tournament/Stages.cs` (weakest rival first, boss last).
 5. Write a test in `ModifierTests.cs`.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095052.png" alt="Customizable quick match"><br><sub>Customizable quick match</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095308.png" alt="Arena rule: Strong gravity"><br><sub>Arena rule: Strong gravity</sub></td>
+</tr>
+</table>
 
 ## Tune the difficulty of a stage
 
@@ -131,6 +150,15 @@ process, which encodes them. Things to know:
   behind. Frames are never dropped, but a slow machine plays slower while recording.
 - Closing the game stops the recording and still leaves a playable file.
 
+> **Note:** the videos have no sound. MonoGame does not expose the mixed audio output, so the game's recorder (F3) captures only the picture.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095046.png" alt="Main menu"><br><sub>Main menu</sub></td>
+<td align="center"><a href="../media/videos/video-20261221-095349.mp4"><img src="../media/images/screenshot-20261221-095053.png" alt="Match"></a><br><sub>▶ Match</sub></td>
+</tr>
+</table>
+
 ## Publish a release
 
 `scripts/publish.ps1` builds the packages players download. It runs on PowerShell 7
@@ -141,7 +169,7 @@ process, which encodes them. Things to know:
 2. Run `./scripts/publish.ps1` from the repository root. It runs the tests, publishes a
    self-contained Release build per system (players do not need .NET) and zips each one into
    `artifacts/release/<version>/`.
-3. Create the `v<version>` tag on GitHub and attach the zips to the release.
+3. Create the `<version>` tag (for example `1.1.0`, without a "v") on GitHub and attach the zips to the release.
 
 Default systems are `win-x64` and `linux-x64`; choose others with
 `-Runtimes win-x64, linux-x64, osx-arm64`. Release builds do not include the debug keys

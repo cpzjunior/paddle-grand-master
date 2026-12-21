@@ -26,6 +26,42 @@ this way.
   and a switch for motion effects.
 - **No sound files:** effects and menu music are synthesized in code.
 
+## Screenshots
+
+> The captures show the game in Portuguese; switch the language in **Options**.
+
+<table>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095046.png" alt="Main menu"><br><sub>Main menu</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Match"><br><sub>Match</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Boosted ball"><br><sub>Boosted ball</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095148.png" alt="Match result"><br><sub>Match result</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095159.png" alt="Championship screen"><br><sub>Championship screen</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095202.png" alt="Regional Circuit bracket"><br><sub>Regional Circuit bracket</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095308.png" alt="Arena rule: Strong gravity"><br><sub>Arena rule: Strong gravity</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Final with cosmic chaos"><br><sub>Final with cosmic chaos</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-095341.png" alt="Universal Tournament champion"><br><sub>Universal Tournament champion</sub></td>
+</tr>
+</table>
+
+## Videos
+
+> **Note:** the videos have no sound. MonoGame does not expose the mixed audio output, so the game's recorder (F3) captures only the picture.
+
+Click an image to open the video.
+
+<table>
+<tr>
+<td align="center"><a href="docs/media/videos/video-20261221-095349.mp4"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Match"></a><br><sub>▶ Match</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-095508.mp4"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Double ball"></a><br><sub>▶ Double ball</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-095637.mp4"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Shrinking paddles"></a><br><sub>▶ Shrinking paddles</sub></td>
+</tr>
+</table>
+
 ## Requirements
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
@@ -50,6 +86,8 @@ builds the fonts.
 | Boost (when the bar is full) | Space | Left click | A or X |
 | Pause | Esc or P | — | Start |
 | Fullscreen | F11 or Alt+Enter | — | — |
+| Screenshot | F2 | — | — |
+| Record video (needs ffmpeg) | F3 | — | — |
 
 Choose the control scheme in **Options**. The bounce angle depends on where the ball hits
 your paddle: hit it with the edge to send sharp shots. Every return charges your **boost**

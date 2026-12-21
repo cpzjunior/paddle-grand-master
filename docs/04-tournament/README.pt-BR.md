@@ -21,6 +21,12 @@ flowchart LR
     Chave -->|Eliminado| Denovo[Tentar de novo com novo sorteio]
 ```
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095159.png" alt="Tela do campeonato"><br><sub>Tela do campeonato</sub></td>
+</tr>
+</table>
+
 ## Etapas
 
 Cada etapa é um novo nível: os rivais melhoram **e** a física muda.
@@ -38,6 +44,13 @@ customização fica na partida rápida.
 A dificuldade foi calibrada por simulação: "jogadores de referência" da CPU, de cada nível,
 disputaram centenas de partidas contra cada etapa. Um jogador de nível iniciante vence cerca
 de dois terços das partidas do Regional; o Torneio Universal desafia até o perfil Mestre.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095308.png" alt="Regra da arena: Gravidade forte"><br><sub>Regra da arena: Gravidade forte</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095336.png" alt="Final com caos cósmico"><br><sub>Final com caos cósmico</sub></td>
+</tr>
+</table>
 
 ## Rivais
 
@@ -57,11 +70,29 @@ Eliminação simples com 8 competidores. O jogador é o cabeça de chave 1: enfr
 mais fraco primeiro e o mais forte só na final, uma curva de dificuldade natural. Quem perde
 é eliminado e pode tentar a etapa de novo, com um novo sorteio.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095202.png" alt="Chaveamento do Circuito Regional"><br><sub>Chaveamento do Circuito Regional</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095328.png" alt="Chaveamento do Torneio Universal"><br><sub>Chaveamento do Torneio Universal</sub></td>
+</tr>
+</table>
+
 ## Cerimônia do troféu
 
 Vencer uma final abre uma tela com troféu e confete (o confete some quando os efeitos de
 movimento estão desligados). Ela oferece **Próximo torneio**; depois da última etapa, só o
 menu principal.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095220.png" alt="Campeão do Circuito Regional"><br><sub>Campeão do Circuito Regional</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095237.png" alt="Campeão do Campeonato Nacional"><br><sub>Campeão do Campeonato Nacional</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-095256.png" alt="Campeão do Circuito Mundial"><br><sub>Campeão do Circuito Mundial</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-095341.png" alt="Campeão do Torneio Universal"><br><sub>Campeão do Torneio Universal</sub></td>
+</tr>
+</table>
 
 ## Modo debug
 
