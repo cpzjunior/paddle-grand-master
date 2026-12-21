@@ -104,6 +104,34 @@ O `Audio/Music/MenuTheme.cs` é a partitura: acordes, melodia e bateria como lis
 Mude as notas, rode o jogo e escute. Os `MusicTests` protegem as regras de conforto (nada
 acima de Sol5, melodia na escala pentatônica).
 
+## Capturar screenshots e vídeo
+
+Os dois funcionam em builds Debug e Release. Screenshots vão para `Imagens/Paddle Grand Master/`
+e vídeos para `Vídeos/Paddle Grand Master/`.
+
+- **F2** salva um PNG da tela virtual de 1280x720, sem as barras pretas, seja qual for o
+  tamanho da janela.
+- **F3** inicia e para uma gravação MP4 (H.264, 60 fps). Um ponto vermelho piscando aparece
+  na janela durante a gravação; ele não entra no vídeo.
+
+Uma mensagem curta no rodapé da janela confirma que cada captura foi salva, ou
+explica uma falha (ffmpeg não encontrado, arquivo não salvo). Como o ponto vermelho, ela é
+desenhada só na janela e nunca aparece nas screenshots nem nos vídeos.
+
+A gravação precisa do [ffmpeg](https://ffmpeg.org) no `PATH` (no Windows:
+`winget install Gyan.FFmpeg` e reabra o terminal). Sem ele, F3 não faz nada.
+
+Como funciona (`Rendering/FrameCapture.cs`): depois de `Renderer.EndFrame`, o frame continua
+no `RenderTarget2D` do renderer. A screenshot chama `SaveAsPng` nele; o gravador o copia com
+`GetData` e escreve os pixels brutos na entrada padrão de um processo `ffmpeg`, que os
+codifica. Pontos importantes:
+
+- O vídeo sai sem som: o MonoGame não expõe a mixagem de áudio. Use o OBS Studio quando um
+  trailer precisar de som.
+- Ler a GPU a cada frame custa alguns milissegundos, e o jogo espera se o ffmpeg atrasar.
+  Nenhum frame é perdido, mas numa máquina lenta o jogo fica mais lento durante a gravação.
+- Fechar o jogo encerra a gravação e ainda deixa um arquivo que toca normalmente.
+
 ## Publicar uma release
 
 `scripts/publish.ps1` gera os pacotes que os jogadores baixam. Ele roda no PowerShell 7
