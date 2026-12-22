@@ -28,23 +28,18 @@ está construido así.
 
 ## Capturas de pantalla
 
-> Las capturas muestran el juego en portugués; cambia el idioma en **Opciones**.
+> Las capturas muestran el juego en inglés; cambia el idioma en **Opciones**.
 
 <table>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095046.png" alt="Menú principal"><br><sub>Menú principal</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Partido"><br><sub>Partido</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Bola con boost"><br><sub>Bola con boost</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075527.png" alt="Menú principal"><br><sub>Menú principal</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075538.png" alt="Partido"><br><sub>Partido</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075558.png" alt="Bola con boost"><br><sub>Bola con boost</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095148.png" alt="Resultado del partido"><br><sub>Resultado del partido</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095159.png" alt="Pantalla del campeonato"><br><sub>Pantalla del campeonato</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095202.png" alt="Cuadro del Circuito Regional"><br><sub>Cuadro del Circuito Regional</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095308.png" alt="Regla de la arena: Gravedad fuerte"><br><sub>Regla de la arena: Gravedad fuerte</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Final con caos cósmico"><br><sub>Final con caos cósmico</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095341.png" alt="Campeón del Torneo Universal"><br><sub>Campeón del Torneo Universal</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075655.png" alt="Pantalla del campeonato"><br><sub>Pantalla del campeonato</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075658.png" alt="Cuadro del Circuito Regional"><br><sub>Cuadro del Circuito Regional</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075633.png" alt="Regla de la arena: Gravedad fuerte"><br><sub>Regla de la arena: Gravedad fuerte</sub></td>
 </tr>
 </table>
 
@@ -56,9 +51,9 @@ Haz clic en una imagen para abrir el vídeo.
 
 <table>
 <tr>
-<td align="center"><a href="docs/media/videos/video-20261221-095349.mp4"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Partido"></a><br><sub>▶ Partido</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-095508.mp4"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Bola doble"></a><br><sub>▶ Bola doble</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-095637.mp4"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Paletas que encogen"></a><br><sub>▶ Paletas que encogen</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261222-075735.mp4"><img src="docs/media/images/screenshot-20261222-075749.png" alt="Cuartos del Circuito Regional"></a><br><sub>▶ Cuartos del Circuito Regional</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261222-075951.mp4"><img src="docs/media/images/screenshot-20261222-075617.png" alt="Bola doble"></a><br><sub>▶ Bola doble</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261222-075824.mp4"><img src="docs/media/images/screenshot-20261222-075538.png" alt="Paletas que encogen"></a><br><sub>▶ Paletas que encogen</sub></td>
 </tr>
 </table>
 

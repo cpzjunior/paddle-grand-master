@@ -27,23 +27,18 @@ documentato e la [documentazione](#impara-dal-codice) spiega come e perché è c
 
 ## Screenshot
 
-> Le catture mostrano il gioco in portoghese; cambia la lingua in **Opzioni**.
+> Le catture mostrano il gioco in inglese; cambia la lingua in **Opzioni**.
 
 <table>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095046.png" alt="Menu principale"><br><sub>Menu principale</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Partita"><br><sub>Partita</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Palla con boost"><br><sub>Palla con boost</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075527.png" alt="Menu principale"><br><sub>Menu principale</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075538.png" alt="Partita"><br><sub>Partita</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075558.png" alt="Palla con boost"><br><sub>Palla con boost</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095148.png" alt="Risultato della partita"><br><sub>Risultato della partita</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095159.png" alt="Schermata del campionato"><br><sub>Schermata del campionato</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095202.png" alt="Tabellone del Circuito Regionale"><br><sub>Tabellone del Circuito Regionale</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095308.png" alt="Regola dell'arena: Gravità forte"><br><sub>Regola dell'arena: Gravità forte</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Finale con caos cosmico"><br><sub>Finale con caos cosmico</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095341.png" alt="Campione del Torneo Universale"><br><sub>Campione del Torneo Universale</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075655.png" alt="Schermata del campionato"><br><sub>Schermata del campionato</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075658.png" alt="Tabellone del Circuito Regionale"><br><sub>Tabellone del Circuito Regionale</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075633.png" alt="Regola dell'arena: Gravità forte"><br><sub>Regola dell'arena: Gravità forte</sub></td>
 </tr>
 </table>
 
@@ -55,9 +50,9 @@ Clicca su un'immagine per aprire il video.
 
 <table>
 <tr>
-<td align="center"><a href="docs/media/videos/video-20261221-095349.mp4"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Partita"></a><br><sub>▶ Partita</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-095508.mp4"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Doppia palla"></a><br><sub>▶ Doppia palla</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-095637.mp4"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Racchette ridotte"></a><br><sub>▶ Racchette ridotte</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261222-075735.mp4"><img src="docs/media/images/screenshot-20261222-075749.png" alt="Quarti del Circuito Regionale"></a><br><sub>▶ Quarti del Circuito Regionale</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261222-075951.mp4"><img src="docs/media/images/screenshot-20261222-075617.png" alt="Doppia palla"></a><br><sub>▶ Doppia palla</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261222-075824.mp4"><img src="docs/media/images/screenshot-20261222-075538.png" alt="Racchette ridotte"></a><br><sub>▶ Racchette ridotte</sub></td>
 </tr>
 </table>
 

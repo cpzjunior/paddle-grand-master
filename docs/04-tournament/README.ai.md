@@ -8,4 +8,4 @@ The bracket is single elimination with eight entrants; the player is seed 1, fac
 
 Saves store only the bracket seed and the number of wins (`CareerProgress.CurrentRun`); because all randomness derives from the seed, `Bracket.Restore` rebuilds the exact bracket, a common technique for procedural content and replays that keeps the save small. Career and settings files live in `%APPDATA%\PaddleGrandMaster` on Windows or `~/.config/PaddleGrandMaster` on Linux and macOS. Reset career on the stage list erases titles and progress but keeps the profile; deleting `career.json` erases everything.
 
-Illustrations in `docs/media/images/`: championship screen screenshot-20261221-095159.png; arenas 095308 (strong gravity), 095336 (cosmic chaos final); brackets 095202 (Regional), 095328 (Universal); trophy ceremonies 095220, 095237, 095256, 095341.
+Illustrations in `docs/media/images/`: championship screen screenshot-20261222-075655.png; arena 075633 (strong gravity); Regional bracket 075658; Regional trophy ceremony 075720.

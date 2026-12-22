@@ -35,12 +35,6 @@ public sealed class MyScene : Scene
 }
 ```
 
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095154.png" alt="Player profile"><br><sub>Player profile</sub></td>
-</tr>
-</table>
-
 ## Add a translated text
 
 1. Add the key to **every** file in `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
@@ -65,7 +59,7 @@ public sealed class MyScene : Scene
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095049.png" alt="Options"><br><sub>Options</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075530.png" alt="Options"><br><sub>Options</sub></td>
 </tr>
 </table>
 
@@ -82,8 +76,8 @@ public sealed class MyScene : Scene
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095052.png" alt="Customizable quick match"><br><sub>Customizable quick match</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095308.png" alt="Arena rule: Strong gravity"><br><sub>Arena rule: Strong gravity</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075533.png" alt="Customizable quick match"><br><sub>Customizable quick match</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075633.png" alt="Arena rule: Strong gravity"><br><sub>Arena rule: Strong gravity</sub></td>
 </tr>
 </table>
 
@@ -154,8 +148,8 @@ process, which encodes them. Things to know:
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095046.png" alt="Main menu"><br><sub>Main menu</sub></td>
-<td align="center"><a href="../media/videos/video-20261221-095349.mp4"><img src="../media/images/screenshot-20261221-095053.png" alt="Match"></a><br><sub>▶ Match</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075527.png" alt="Main menu"><br><sub>Main menu</sub></td>
+<td align="center"><a href="../media/videos/video-20261222-075735.mp4"><img src="../media/images/screenshot-20261222-075749.png" alt="Regional Circuit quarterfinal"></a><br><sub>▶ Regional Circuit quarterfinal</sub></td>
 </tr>
 </table>
 

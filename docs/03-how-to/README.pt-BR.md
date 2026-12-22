@@ -35,12 +35,6 @@ public sealed class MinhaCena : Scene
 }
 ```
 
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095154.png" alt="Perfil do jogador"><br><sub>Perfil do jogador</sub></td>
-</tr>
-</table>
-
 ## Adicionar um texto traduzido
 
 1. Adicione a chave em **todos** os arquivos de `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
@@ -65,7 +59,7 @@ public sealed class MinhaCena : Scene
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095049.png" alt="Opções"><br><sub>Opções</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075530.png" alt="Opções"><br><sub>Opções</sub></td>
 </tr>
 </table>
 
@@ -82,8 +76,8 @@ public sealed class MinhaCena : Scene
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095052.png" alt="Partida rápida configurável"><br><sub>Partida rápida configurável</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095308.png" alt="Regra da arena: Gravidade forte"><br><sub>Regra da arena: Gravidade forte</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075533.png" alt="Partida rápida configurável"><br><sub>Partida rápida configurável</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075633.png" alt="Regra da arena: Gravidade forte"><br><sub>Regra da arena: Gravidade forte</sub></td>
 </tr>
 </table>
 
@@ -155,8 +149,8 @@ codifica. Pontos importantes:
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095046.png" alt="Menu principal"><br><sub>Menu principal</sub></td>
-<td align="center"><a href="../media/videos/video-20261221-095349.mp4"><img src="../media/images/screenshot-20261221-095053.png" alt="Partida"></a><br><sub>▶ Partida</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075527.png" alt="Menu principal"><br><sub>Menu principal</sub></td>
+<td align="center"><a href="../media/videos/video-20261222-075735.mp4"><img src="../media/images/screenshot-20261222-075749.png" alt="Quartas do Circuito Regional"></a><br><sub>▶ Quartas do Circuito Regional</sub></td>
 </tr>
 </table>
 

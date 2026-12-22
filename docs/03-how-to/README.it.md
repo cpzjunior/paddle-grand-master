@@ -35,12 +35,6 @@ public sealed class MiaScena : Scene
 }
 ```
 
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095154.png" alt="Profilo del giocatore"><br><sub>Profilo del giocatore</sub></td>
-</tr>
-</table>
-
 ## Aggiungere un testo tradotto
 
 1. Aggiungi la chiave in **tutti** i file di `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
@@ -65,7 +59,7 @@ public sealed class MiaScena : Scene
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095049.png" alt="Opzioni"><br><sub>Opzioni</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075530.png" alt="Opzioni"><br><sub>Opzioni</sub></td>
 </tr>
 </table>
 
@@ -82,8 +76,8 @@ public sealed class MiaScena : Scene
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095052.png" alt="Partita rapida personalizzabile"><br><sub>Partita rapida personalizzabile</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095308.png" alt="Regola dell'arena: Gravità forte"><br><sub>Regola dell'arena: Gravità forte</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075533.png" alt="Partita rapida personalizzabile"><br><sub>Partita rapida personalizzabile</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075633.png" alt="Regola dell'arena: Gravità forte"><br><sub>Regola dell'arena: Gravità forte</sub></td>
 </tr>
 </table>
 
@@ -155,8 +149,8 @@ che li codifica. Da sapere:
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095046.png" alt="Menu principale"><br><sub>Menu principale</sub></td>
-<td align="center"><a href="../media/videos/video-20261221-095349.mp4"><img src="../media/images/screenshot-20261221-095053.png" alt="Partita"></a><br><sub>▶ Partita</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075527.png" alt="Menu principale"><br><sub>Menu principale</sub></td>
+<td align="center"><a href="../media/videos/video-20261222-075735.mp4"><img src="../media/images/screenshot-20261222-075749.png" alt="Quarti del Circuito Regionale"></a><br><sub>▶ Quarti del Circuito Regionale</sub></td>
 </tr>
 </table>
 

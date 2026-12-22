@@ -28,21 +28,18 @@ construído assim.
 
 ## Screenshots
 
+> As capturas mostram o jogo em inglês; troque o idioma em **Opções**.
+
 <table>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095046.png" alt="Menu principal"><br><sub>Menu principal</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Partida"><br><sub>Partida</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Bola com boost"><br><sub>Bola com boost</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075527.png" alt="Menu principal"><br><sub>Menu principal</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075538.png" alt="Partida"><br><sub>Partida</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075558.png" alt="Bola com boost"><br><sub>Bola com boost</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095148.png" alt="Resultado da partida"><br><sub>Resultado da partida</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095159.png" alt="Tela do campeonato"><br><sub>Tela do campeonato</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095202.png" alt="Chaveamento do Circuito Regional"><br><sub>Chaveamento do Circuito Regional</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095308.png" alt="Regra da arena: Gravidade forte"><br><sub>Regra da arena: Gravidade forte</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Final com caos cósmico"><br><sub>Final com caos cósmico</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095341.png" alt="Campeão do Torneio Universal"><br><sub>Campeão do Torneio Universal</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075655.png" alt="Tela do campeonato"><br><sub>Tela do campeonato</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075658.png" alt="Chaveamento do Circuito Regional"><br><sub>Chaveamento do Circuito Regional</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075633.png" alt="Regra da arena: Gravidade forte"><br><sub>Regra da arena: Gravidade forte</sub></td>
 </tr>
 </table>
 
@@ -54,9 +51,9 @@ Clique numa imagem para abrir o vídeo.
 
 <table>
 <tr>
-<td align="center"><a href="docs/media/videos/video-20261221-095349.mp4"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Partida"></a><br><sub>▶ Partida</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-095508.mp4"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Bola dupla"></a><br><sub>▶ Bola dupla</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-095637.mp4"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Raquetes encolhem"></a><br><sub>▶ Raquetes encolhem</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261222-075735.mp4"><img src="docs/media/images/screenshot-20261222-075749.png" alt="Quartas do Circuito Regional"></a><br><sub>▶ Quartas do Circuito Regional</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261222-075951.mp4"><img src="docs/media/images/screenshot-20261222-075617.png" alt="Bola dupla"></a><br><sub>▶ Bola dupla</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261222-075824.mp4"><img src="docs/media/images/screenshot-20261222-075538.png" alt="Raquetes encolhem"></a><br><sub>▶ Raquetes encolhem</sub></td>
 </tr>
 </table>
 

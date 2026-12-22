@@ -85,9 +85,8 @@ O `Match.TryBounce` pergunta **se o caminho cruzou a face da raquete durante o p
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095053.png" alt="Partida"><br><sub>Partida</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095119.png" alt="Bola com boost"><br><sub>Bola com boost</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095148.png" alt="Resultado da partida"><br><sub>Resultado da partida</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075538.png" alt="Partida"><br><sub>Partida</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075558.png" alt="Bola com boost"><br><sub>Bola com boost</sub></td>
 </tr>
 </table>
 

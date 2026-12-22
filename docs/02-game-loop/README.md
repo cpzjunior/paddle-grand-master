@@ -85,9 +85,8 @@ asks instead **whether the path crossed the paddle face during this step**, and 
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095053.png" alt="Match"><br><sub>Match</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095119.png" alt="Boosted ball"><br><sub>Boosted ball</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095148.png" alt="Match result"><br><sub>Match result</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075538.png" alt="Match"><br><sub>Match</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075558.png" alt="Boosted ball"><br><sub>Boosted ball</sub></td>
 </tr>
 </table>
 

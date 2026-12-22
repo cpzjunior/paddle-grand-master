@@ -8,4 +8,4 @@ Inside a match, `MatchScene.Update` checks pause (Esc, P, Start) and, in Debug b
 
 Collision is swept: a fast ball can travel farther in one step than the paddle is thick, so instead of testing overlap after moving (which allows tunneling), `Match.TryBounce` checks whether the ball's path crossed the paddle face during the step and where. Scenes draw on a fixed 1280x720 virtual screen; `Renderer.EndFrame` scales it to the real window with letterboxing, and mouse positions are converted with `Renderer.ScreenToVirtual`, so scenes only use virtual coordinates.
 
-Illustrations in `docs/media/images/`: screenshot-20261221-095053.png (a match), 095119 (boosted ball), 095148 (match result).
+Illustrations in `docs/media/images/`: screenshot-20261222-075538.png (a match), 075558 (boosted ball).

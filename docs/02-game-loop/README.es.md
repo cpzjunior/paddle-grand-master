@@ -87,9 +87,8 @@ paleta durante el paso**, y dónde.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095053.png" alt="Partido"><br><sub>Partido</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095119.png" alt="Bola con boost"><br><sub>Bola con boost</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095148.png" alt="Resultado del partido"><br><sub>Resultado del partido</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075538.png" alt="Partido"><br><sub>Partido</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075558.png" alt="Bola con boost"><br><sub>Bola con boost</sub></td>
 </tr>
 </table>
 

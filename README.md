@@ -28,23 +28,16 @@ this way.
 
 ## Screenshots
 
-> The captures show the game in Portuguese; switch the language in **Options**.
-
 <table>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095046.png" alt="Main menu"><br><sub>Main menu</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Match"><br><sub>Match</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Boosted ball"><br><sub>Boosted ball</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075527.png" alt="Main menu"><br><sub>Main menu</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075538.png" alt="Match"><br><sub>Match</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075558.png" alt="Boosted ball"><br><sub>Boosted ball</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095148.png" alt="Match result"><br><sub>Match result</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095159.png" alt="Championship screen"><br><sub>Championship screen</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095202.png" alt="Regional Circuit bracket"><br><sub>Regional Circuit bracket</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095308.png" alt="Arena rule: Strong gravity"><br><sub>Arena rule: Strong gravity</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Final with cosmic chaos"><br><sub>Final with cosmic chaos</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-095341.png" alt="Universal Tournament champion"><br><sub>Universal Tournament champion</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075655.png" alt="Championship screen"><br><sub>Championship screen</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075658.png" alt="Regional Circuit bracket"><br><sub>Regional Circuit bracket</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261222-075633.png" alt="Arena rule: Strong gravity"><br><sub>Arena rule: Strong gravity</sub></td>
 </tr>
 </table>
 
@@ -56,9 +49,9 @@ Click an image to open the video.
 
 <table>
 <tr>
-<td align="center"><a href="docs/media/videos/video-20261221-095349.mp4"><img src="docs/media/images/screenshot-20261221-095053.png" alt="Match"></a><br><sub>▶ Match</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-095508.mp4"><img src="docs/media/images/screenshot-20261221-095119.png" alt="Double ball"></a><br><sub>▶ Double ball</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-095637.mp4"><img src="docs/media/images/screenshot-20261221-095336.png" alt="Shrinking paddles"></a><br><sub>▶ Shrinking paddles</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261222-075735.mp4"><img src="docs/media/images/screenshot-20261222-075749.png" alt="Regional Circuit quarterfinal"></a><br><sub>▶ Regional Circuit quarterfinal</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261222-075951.mp4"><img src="docs/media/images/screenshot-20261222-075617.png" alt="Double ball"></a><br><sub>▶ Double ball</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261222-075824.mp4"><img src="docs/media/images/screenshot-20261222-075538.png" alt="Shrinking paddles"></a><br><sub>▶ Shrinking paddles</sub></td>
 </tr>
 </table>
 

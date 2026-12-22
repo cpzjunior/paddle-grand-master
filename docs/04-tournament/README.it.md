@@ -23,7 +23,7 @@ flowchart LR
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095159.png" alt="Schermata del campionato"><br><sub>Schermata del campionato</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075655.png" alt="Schermata del campionato"><br><sub>Schermata del campionato</sub></td>
 </tr>
 </table>
 
@@ -48,8 +48,7 @@ alla prova perfino il profilo Maestro.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095308.png" alt="Regola dell'arena: Gravità forte"><br><sub>Regola dell'arena: Gravità forte</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095336.png" alt="Finale con caos cosmico"><br><sub>Finale con caos cosmico</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075633.png" alt="Regola dell'arena: Gravità forte"><br><sub>Regola dell'arena: Gravità forte</sub></td>
 </tr>
 </table>
 
@@ -73,8 +72,7 @@ Chi perde è eliminato e può ripetere la fase con un nuovo sorteggio.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095202.png" alt="Tabellone del Circuito Regionale"><br><sub>Tabellone del Circuito Regionale</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095328.png" alt="Tabellone del Torneo Universale"><br><sub>Tabellone del Torneo Universale</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075658.png" alt="Tabellone del Circuito Regionale"><br><sub>Tabellone del Circuito Regionale</sub></td>
 </tr>
 </table>
 
@@ -86,12 +84,7 @@ l'ultima fase, solo il menu principale.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095220.png" alt="Campione del Circuito Regionale"><br><sub>Campione del Circuito Regionale</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095237.png" alt="Campione del Campionato Nazionale"><br><sub>Campione del Campionato Nazionale</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095256.png" alt="Campione del Circuito Mondiale"><br><sub>Campione del Circuito Mondiale</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095341.png" alt="Campione del Torneo Universale"><br><sub>Campione del Torneo Universale</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075720.png" alt="Campione del Circuito Regionale"><br><sub>Campione del Circuito Regionale</sub></td>
 </tr>
 </table>
 

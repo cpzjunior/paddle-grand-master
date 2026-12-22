@@ -35,12 +35,6 @@ public sealed class MiEscena : Scene
 }
 ```
 
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095154.png" alt="Perfil del jugador"><br><sub>Perfil del jugador</sub></td>
-</tr>
-</table>
-
 ## Añadir un texto traducido
 
 1. Añade la clave en **todos** los archivos de `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
@@ -65,7 +59,7 @@ public sealed class MiEscena : Scene
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095049.png" alt="Opciones"><br><sub>Opciones</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075530.png" alt="Opciones"><br><sub>Opciones</sub></td>
 </tr>
 </table>
 
@@ -82,8 +76,8 @@ public sealed class MiEscena : Scene
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095052.png" alt="Partida rápida configurable"><br><sub>Partida rápida configurable</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095308.png" alt="Regla de la arena: Gravedad fuerte"><br><sub>Regla de la arena: Gravedad fuerte</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075533.png" alt="Partida rápida configurable"><br><sub>Partida rápida configurable</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075633.png" alt="Regla de la arena: Gravedad fuerte"><br><sub>Regla de la arena: Gravedad fuerte</sub></td>
 </tr>
 </table>
 
@@ -157,8 +151,8 @@ copia con `GetData` y escribe los píxeles en bruto en la entrada estándar de u
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095046.png" alt="Menú principal"><br><sub>Menú principal</sub></td>
-<td align="center"><a href="../media/videos/video-20261221-095349.mp4"><img src="../media/images/screenshot-20261221-095053.png" alt="Partido"></a><br><sub>▶ Partido</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075527.png" alt="Menú principal"><br><sub>Menú principal</sub></td>
+<td align="center"><a href="../media/videos/video-20261222-075735.mp4"><img src="../media/images/screenshot-20261222-075749.png" alt="Cuartos del Circuito Regional"></a><br><sub>▶ Cuartos del Circuito Regional</sub></td>
 </tr>
 </table>
 

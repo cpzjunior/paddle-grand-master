@@ -87,9 +87,8 @@ della racchetta durante il passo**, e dove.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095053.png" alt="Partita"><br><sub>Partita</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095119.png" alt="Palla con boost"><br><sub>Palla con boost</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095148.png" alt="Risultato della partita"><br><sub>Risultato della partita</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075538.png" alt="Partita"><br><sub>Partita</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075558.png" alt="Palla con boost"><br><sub>Palla con boost</sub></td>
 </tr>
 </table>
 

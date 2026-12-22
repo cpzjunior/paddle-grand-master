@@ -23,7 +23,7 @@ flowchart LR
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095159.png" alt="Tela do campeonato"><br><sub>Tela do campeonato</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075655.png" alt="Tela do campeonato"><br><sub>Tela do campeonato</sub></td>
 </tr>
 </table>
 
@@ -47,8 +47,7 @@ de dois terços das partidas do Regional; o Torneio Universal desafia até o per
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095308.png" alt="Regra da arena: Gravidade forte"><br><sub>Regra da arena: Gravidade forte</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095336.png" alt="Final com caos cósmico"><br><sub>Final com caos cósmico</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075633.png" alt="Regra da arena: Gravidade forte"><br><sub>Regra da arena: Gravidade forte</sub></td>
 </tr>
 </table>
 
@@ -72,8 +71,7 @@ mais fraco primeiro e o mais forte só na final, uma curva de dificuldade natura
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095202.png" alt="Chaveamento do Circuito Regional"><br><sub>Chaveamento do Circuito Regional</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095328.png" alt="Chaveamento do Torneio Universal"><br><sub>Chaveamento do Torneio Universal</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075658.png" alt="Chaveamento do Circuito Regional"><br><sub>Chaveamento do Circuito Regional</sub></td>
 </tr>
 </table>
 
@@ -85,12 +83,7 @@ menu principal.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095220.png" alt="Campeão do Circuito Regional"><br><sub>Campeão do Circuito Regional</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095237.png" alt="Campeão do Campeonato Nacional"><br><sub>Campeão do Campeonato Nacional</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-095256.png" alt="Campeão do Circuito Mundial"><br><sub>Campeão do Circuito Mundial</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-095341.png" alt="Campeão do Torneio Universal"><br><sub>Campeão do Torneio Universal</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261222-075720.png" alt="Campeão do Circuito Regional"><br><sub>Campeão do Circuito Regional</sub></td>
 </tr>
 </table>
 
