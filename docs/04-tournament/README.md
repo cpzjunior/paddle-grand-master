@@ -109,8 +109,9 @@ and how many matches the player has won**. Because all randomness comes from the
 }
 ```
 
-Files are in `%APPDATA%\PaddleGrandMaster` (Windows) or `~/.config/PaddleGrandMaster`
-(Linux/macOS). To start over, use **Reset career** on the stage list (it keeps the
+Files are in `%APPDATA%\PaddleGrandMaster` (Windows), `~/.config/PaddleGrandMaster` (Linux) or
+`~/Library/Application Support/PaddleGrandMaster` (macOS). If that folder cannot be used, the
+game tries the home folder and then a temporary one, with a warning on screen. To start over, use **Reset career** on the stage list (it keeps the
 profile) or delete `career.json`.
 
 Previous: [3. How-to recipes](../03-how-to/README.md) · Next: [5. Audio](../05-audio/README.md)

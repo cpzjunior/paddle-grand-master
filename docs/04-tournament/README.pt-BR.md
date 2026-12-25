@@ -110,8 +110,9 @@ procedurais, replays), deixa o arquivo pequeno:
 }
 ```
 
-Os arquivos ficam em `%APPDATA%\PaddleGrandMaster` (Windows) ou `~/.config/PaddleGrandMaster`
-(Linux/macOS). Para recomeçar, use **Reiniciar carreira** na lista de etapas (o perfil é
+Os arquivos ficam em `%APPDATA%\PaddleGrandMaster` (Windows), `~/.config/PaddleGrandMaster`
+(Linux) ou `~/Library/Application Support/PaddleGrandMaster` (macOS). Se essa pasta não puder ser
+usada, o jogo tenta a pasta do usuário e depois uma temporária, com um aviso na tela. Para recomeçar, use **Reiniciar carreira** na lista de etapas (o perfil é
 mantido) ou apague o `career.json`.
 
 Anterior: [3. Receitas](../03-how-to/README.pt-BR.md) · Próximo: [5. Áudio](../05-audio/README.pt-BR.md)

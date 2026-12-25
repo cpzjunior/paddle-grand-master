@@ -111,8 +111,9 @@ nei giochi (livelli procedurali, replay), mantiene il file piccolo:
 }
 ```
 
-I file si trovano in `%APPDATA%\PaddleGrandMaster` (Windows) o
-`~/.config/PaddleGrandMaster` (Linux/macOS). Per ricominciare, usa **Azzera carriera**
+I file si trovano in `%APPDATA%\PaddleGrandMaster` (Windows), `~/.config/PaddleGrandMaster`
+(Linux) o `~/Library/Application Support/PaddleGrandMaster` (macOS). Se quella cartella non è
+utilizzabile, il gioco prova la cartella dell'utente e poi una temporanea, con un avviso a schermo. Per ricominciare, usa **Azzera carriera**
 nell'elenco delle fasi (il profilo resta) oppure elimina `career.json`.
 
 Precedente: [3. Ricette](../03-how-to/README.it.md) · Successivo: [5. Audio](../05-audio/README.it.md)

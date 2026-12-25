@@ -112,8 +112,9 @@ juegos (niveles procedurales, repeticiones), mantiene el archivo pequeño:
 }
 ```
 
-Los archivos están en `%APPDATA%\PaddleGrandMaster` (Windows) o
-`~/.config/PaddleGrandMaster` (Linux/macOS). Para empezar de nuevo, usa **Reiniciar
+Los archivos están en `%APPDATA%\PaddleGrandMaster` (Windows), `~/.config/PaddleGrandMaster`
+(Linux) o `~/Library/Application Support/PaddleGrandMaster` (macOS). Si esa carpeta no se puede
+usar, el juego prueba la carpeta del usuario y después una temporal, con un aviso en pantalla. Para empezar de nuevo, usa **Reiniciar
 carrera** en la lista de etapas (conserva el perfil) o borra `career.json`.
 
 Anterior: [3. Recetas](../03-how-to/README.es.md) · Siguiente: [5. Audio](../05-audio/README.es.md)

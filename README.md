@@ -1,7 +1,7 @@
 | 🇺🇸 [en](README.md) | 🇪🇸 [es](README.es.md) | 🇮🇹 [it](README.it.md) | 🇧🇷 [pt-BR](README.pt-BR.md) | 🤖 [ai](README.ai.md) |
 |---|---|---|---|---|
 
-# Paddle Grand Master
+# Paddle Grand Master: The World Circuit
 
 A Pong-inspired single-player arcade game built with MonoGame (C#/.NET). Climb from the
 Regional Circuit to the Universal Tournament against CPU rivals with their own styles, or

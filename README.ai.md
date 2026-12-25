@@ -22,7 +22,7 @@ The game implements the concept "Paddle Grand Master: The World Circuit" from th
 * F2 saves a PNG screenshot and F3 starts and stops an MP4 recording (needs ffmpeg on the PATH), in Debug and Release builds; see `docs/03-how-to`.
 * Media: in-game screenshots (PNG, 1280x720) in `docs/media/images/` and gameplay videos (MP4, H.264, 1280x720, 60 fps) in `docs/media/videos/`, shown in the README and chapters 2 to 4. The UI in them is in English. Screenshot 20261222-075749 is a still extracted from a video. The videos have no audio track: MonoGame does not expose the mixed audio output, so the recorder captures only frames.
 * Boost mechanic: returns charge a per-side meter (`MatchRules.BoostPerHit`, more for edge hits); a full meter can be armed (`PaddleCommand.UseBoost`) so the next return is `BoostSpeedMultiplier` times faster for one crossing. CPU profiles use it when `UsesBoost` is true (not Rookie, not Regional rivals).
-* Releases: `scripts/publish.ps1` (PowerShell 7) checks that the csproj `<Version>` matches `GameInfo.Version`, runs the tests and writes self-contained Release zips per runtime to `artifacts/release/<version>/`.
+* Releases: `scripts/publish.ps1` (PowerShell 7.4+) checks that the csproj `<Version>` matches `GameInfo.Version`, runs the tests and writes one self-contained package per runtime (Windows `.zip`, Linux and macOS `.tar.gz`, each x64 and ARM64) to `artifacts/release/<version>/`.
 * License: MIT (`LICENSE`). Contribution rules for agents: `CONTRIBUTING.ai.md`; for humans: `CONTRIBUTING.md` and its locales.
 
 ## Content Index
