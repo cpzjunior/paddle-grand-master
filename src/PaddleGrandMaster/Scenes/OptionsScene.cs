@@ -19,6 +19,7 @@ public sealed class OptionsScene : Scene
     private readonly Menu _menu;
     private readonly MenuItem _controlItem;
     private readonly MenuItem _effectsItem;
+    private readonly int _colorRow;
 
     /// <summary>Builds the options menu.</summary>
     /// <param name="services">Shared game services.</param>
@@ -31,7 +32,7 @@ public sealed class OptionsScene : Scene
 
         _controlItem = new ChoiceItem<ControlScheme>(
             () => Text.Get("options.control"),
-            Enum.GetValues<ControlScheme>(),
+            services.Platform.ControlSchemes,
             () => settings.Control,
             Services.SetControl,
             FormatScheme);
@@ -62,14 +63,21 @@ public sealed class OptionsScene : Scene
                 () => Text.Get("options.sfxVolume"),
                 () => settings.SfxVolume,
                 value => Services.SetVolumes(settings.MasterVolume, settings.MusicVolume, value)))
-            .Add(_controlItem)
-            .Add(new ChoiceItem<bool>(
+            .Add(_controlItem);
+
+        if (services.Platform.HasWindow)
+        {
+            _menu.Add(new ChoiceItem<bool>(
                 () => Text.Get("options.display"),
                 OnOff,
                 () => settings.Fullscreen,
                 Services.SetFullscreen,
-                fullscreen => Text.Get(fullscreen ? "display.fullscreen" : "display.windowed")))
-            .Add(new ChoiceItem<ThemeId>(
+                fullscreen => Text.Get(fullscreen ? "display.fullscreen" : "display.windowed")));
+        }
+
+        // The preview of the paddle color is drawn next to its row, one below the theme.
+        _colorRow = services.Platform.HasWindow ? 7 : 6;
+        _menu.Add(new ChoiceItem<ThemeId>(
                 () => Text.Get("options.theme"),
                 Enum.GetValues<ThemeId>(),
                 () => settings.Theme,
@@ -100,10 +108,10 @@ public sealed class OptionsScene : Scene
         _menu.Draw(renderer);
 
         // A preview of the chosen paddle color, next to its row.
-        renderer.FillRect(1040f, 130f + 7 * 46f + 4f, 14f, 30f, Services.PlayerColor);
+        renderer.FillRect(1040f, 130f + _colorRow * 46f + 4f, 14f, 30f, Services.PlayerColor);
 
         CourtDrawing.DrawFooter(renderer, ContextHelp(), 610f);
-        CourtDrawing.DrawFooter(renderer, Text.Get("menu.hint"));
+        CourtDrawing.DrawFooter(renderer, Services.Hint("menu.hint"));
     }
 
     /// <summary>Explains the highlighted row when it needs explaining; otherwise the controls.</summary>
@@ -118,6 +126,7 @@ public sealed class OptionsScene : Scene
         {
             ControlScheme.Mouse => "control.help.mouse",
             ControlScheme.Gamepad => "control.help.gamepad",
+            ControlScheme.Touch => "control.help.touch",
             _ => "control.help.keyboard",
         });
     }
@@ -129,6 +138,7 @@ public sealed class OptionsScene : Scene
         {
             ControlScheme.Mouse => "control.mouse",
             ControlScheme.Gamepad => "control.gamepad",
+            ControlScheme.Touch => "control.touch",
             _ => "control.keyboard",
         });
 

@@ -59,8 +59,16 @@ Haz clic en una imagen para abrir el vídeo.
 
 ## Requisitos
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- Windows, Linux o macOS (MonoGame DesktopGL)
+El juego de escritorio solo necesita el [.NET 10 SDK](https://dotnet.microsoft.com/download). Las
+otras versiones son opcionales:
+
+| Versión | Proyecto | MonoGame | Qué instalar además de .NET |
+|---|---|---|---|
+| Escritorio (Windows, Linux, macOS) | `src/PaddleGrandMaster` | DesktopGL 3.8.6.1 | Nada |
+| Navegador | `src/PaddleGrandMaster.Web` | WebGL2 3.8.7-preview.1 (versión preliminar) | Workload `wasm-tools` |
+| Android 9 o posterior | `src/PaddleGrandMaster.Android` | Android 3.8.6.1 | Workload `android`, Android SDK y un JDK |
+
+Los comandos están en [Generar las versiones de navegador y Android](docs/03-how-to/README.es.md#generar-las-versiones-de-navegador-y-android).
 
 ## Cómo ejecutarlo
 
@@ -74,15 +82,15 @@ En la primera compilación, el proyecto restaura las herramientas de contenido d
 
 ## Cómo jugar
 
-| | Teclado | Ratón | Mando |
-|---|---|---|---|
-| Mover la paleta | W/S o flechas | Mover arriba y abajo | Stick izquierdo o cruceta |
-| Menús | Flechas, Enter, Esc | Pasar el cursor, clic, rueda | Cruceta, A, B |
-| Boost (con la barra llena) | Espacio | Clic izquierdo | A o X |
-| Pausa | Esc o P | — | Start |
-| Pantalla completa | F11 o Alt+Enter | — | — |
-| Captura de pantalla | F2 | — | — |
-| Grabar vídeo (requiere ffmpeg) | F3 | — | — |
+| | Teclado | Ratón | Mando | Táctil |
+|---|---|---|---|---|
+| Mover la paleta | W/S o flechas | Mover arriba y abajo | Stick izquierdo o cruceta | Dedo en la mitad izquierda |
+| Menús | Flechas, Enter, Esc | Pasar el cursor, clic, rueda | Cruceta, A, B | Botones en la pantalla, o dos toques en la fila |
+| Boost (con la barra llena) | Espacio | Clic izquierdo | A o X | Toca la mitad derecha |
+| Pausa | Esc o P | — | Start | Botón arriba |
+| Pantalla completa | F11 o Alt+Enter | — | — | — |
+| Captura de pantalla | F2 | — | — | — |
+| Grabar vídeo (requiere ffmpeg) | F3 | — | — | — |
 
 El control se elige en **Opciones**. El ángulo de salida depende del punto de la paleta
 donde golpea la bola: golpea con el borde para enviar tiros angulados. Cada golpe carga la

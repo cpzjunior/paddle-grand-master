@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using PaddleGrandMaster.Audio;
 using PaddleGrandMaster.Core;
@@ -116,11 +117,9 @@ public sealed class MatchScene : Scene
             return;
         }
 
-        if (Input.Pause && _match.Phase != MatchPhase.Finished)
+        if ((Input.Pause || PauseButtonTapped()) && _match.Phase != MatchPhase.Finished)
         {
-            _paused = true;
-            _pauseMenu.Select(0);
-            Services.Audio.Play(SoundCue.MenuBack);
+            Pause();
             return;
         }
 
@@ -166,6 +165,7 @@ public sealed class MatchScene : Scene
         DrawPaddle(renderer, _match.GetPaddle(Side.Right), renderer.Theme.Opponent, _rightFlash, shake, _match.IsBoostArmed(Side.Right));
         DrawBalls(renderer, shake);
         DrawPhaseMessages(renderer);
+        DrawTouchControls(renderer);
 
         if (GameInfo.IsDebugBuild)
         {
@@ -236,6 +236,48 @@ public sealed class MatchScene : Scene
         {
             _shake = MathF.Max(_shake, strength);
         }
+    }
+
+    /// <summary>Opens the pause menu, unless the match is over or already paused.</summary>
+    public void Pause()
+    {
+        if (_paused || _match.Phase == MatchPhase.Finished)
+        {
+            return;
+        }
+
+        _paused = true;
+        _pauseMenu.Select(0);
+        Services.Audio.Play(SoundCue.MenuBack);
+    }
+
+    /// <summary>True on the frame a finger taps the pause button.</summary>
+    private bool PauseButtonTapped() => Input.Touches.Any(touch => touch.Started && TouchLayout.IsOnPause(touch.Position));
+
+    /// <summary>The pause button and, when a finger moves the paddle, the boost button.</summary>
+    private void DrawTouchControls(Renderer renderer)
+    {
+        var isTouchScheme = Services.Settings.Control == ControlScheme.Touch;
+        if (!isTouchScheme && !Input.UsingTouch)
+        {
+            return;
+        }
+
+        var theme = renderer.Theme;
+        renderer.FillCircle(TouchLayout.Pause, TouchLayout.PauseRadius, theme.CourtLine);
+        renderer.FillRect(TouchLayout.Pause.X - 9f, TouchLayout.Pause.Y - 10f, 6f, 20f, theme.Text);
+        renderer.FillRect(TouchLayout.Pause.X + 3f, TouchLayout.Pause.Y - 10f, 6f, 20f, theme.Text);
+
+        if (!_match.Rules.BoostEnabled || !isTouchScheme)
+        {
+            return;
+        }
+
+        // Faint while charging, bright when it can be used: it sits over the court.
+        var ready = _match.BoostMeter(Side.Left) >= 1f || _match.IsBoostArmed(Side.Left);
+        var strength = ready ? 0.75f + 0.15f * MathF.Sin(_time * 10f) : 0.15f;
+        renderer.FillCircle(TouchLayout.Boost, TouchLayout.BoostRadius, theme.Accent * strength);
+        renderer.DrawTextCentered(renderer.UiFont, Text.Get("match.boostArmed"), TouchLayout.Boost, ready ? theme.Background : theme.TextDim, 0.6f);
     }
 
     /// <summary>Leaves the pause menu.</summary>
@@ -325,6 +367,7 @@ public sealed class MatchScene : Scene
     {
         ControlScheme.Mouse => "boost.key.mouse",
         ControlScheme.Gamepad => "boost.key.gamepad",
+        ControlScheme.Touch => "boost.key.touch",
         _ => "boost.key.keyboard",
     };
 
@@ -436,7 +479,7 @@ public sealed class MatchScene : Scene
             : Text.Format("match.setLost", last.Number, _setup.OpponentName);
         renderer.DrawText(renderer.UiFont, title, new Vector2(640f, 260f), playerWon ? Services.PlayerColor : theme.Opponent, TextAlign.Center);
         renderer.DrawText(renderer.TitleFont, $"{last.LeftPoints} - {last.RightPoints}", new Vector2(640f, 310f), theme.Text, TextAlign.Center);
-        renderer.DrawText(renderer.UiFont, Text.Get("match.continue"), new Vector2(640f, 430f), theme.TextDim, TextAlign.Center, 0.75f);
+        renderer.DrawText(renderer.UiFont, Services.Hint("match.continue"), new Vector2(640f, 430f), theme.TextDim, TextAlign.Center, 0.75f);
     }
 
     /// <summary>Random star positions; Z holds each star's twinkle phase.</summary>

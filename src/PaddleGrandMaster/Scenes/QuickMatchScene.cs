@@ -88,7 +88,7 @@ public sealed class QuickMatchScene : Scene
             CourtDrawing.DrawFooter(renderer, help, 620f);
         }
 
-        CourtDrawing.DrawFooter(renderer, Text.Get("menu.hint"));
+        CourtDrawing.DrawFooter(renderer, Services.Hint("menu.hint"));
     }
 
     /// <summary>Shortcut for a choice row that saves the settings after every change.</summary>

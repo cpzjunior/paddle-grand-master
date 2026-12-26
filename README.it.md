@@ -58,8 +58,16 @@ Clicca su un'immagine per aprire il video.
 
 ## Requisiti
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- Windows, Linux o macOS (MonoGame DesktopGL)
+Il gioco desktop richiede solo il [.NET 10 SDK](https://dotnet.microsoft.com/download). Le altre
+versioni sono facoltative:
+
+| Versione | Progetto | MonoGame | Cosa installare oltre a .NET |
+|---|---|---|---|
+| Desktop (Windows, Linux, macOS) | `src/PaddleGrandMaster` | DesktopGL 3.8.6.1 | Niente |
+| Browser | `src/PaddleGrandMaster.Web` | WebGL2 3.8.7-preview.1 (un'anteprima) | Workload `wasm-tools` |
+| Android 9 o successivo | `src/PaddleGrandMaster.Android` | Android 3.8.6.1 | Workload `android`, Android SDK e un JDK |
+
+I comandi sono in [Generare le versioni browser e Android](docs/03-how-to/README.it.md#generare-le-versioni-browser-e-android).
 
 ## Come eseguirlo
 
@@ -73,15 +81,15 @@ Alla prima compilazione, il progetto ripristina gli strumenti di contenuto di Mo
 
 ## Come giocare
 
-| | Tastiera | Mouse | Gamepad |
-|---|---|---|---|
-| Muovere la racchetta | W/S o frecce | Muovere su e giù | Levetta sinistra o croce direzionale |
-| Menu | Frecce, Invio, Esc | Passaggio del cursore, clic, rotellina | Croce direzionale, A, B |
-| Boost (con la barra piena) | Spazio | Clic sinistro | A o X |
-| Pausa | Esc o P | — | Start |
-| Schermo intero | F11 o Alt+Invio | — | — |
-| Screenshot | F2 | — | — |
-| Registrare un video (serve ffmpeg) | F3 | — | — |
+| | Tastiera | Mouse | Gamepad | Tocco |
+|---|---|---|---|---|
+| Muovere la racchetta | W/S o frecce | Muovere su e giù | Levetta sinistra o croce direzionale | Dito sulla metà sinistra |
+| Menu | Frecce, Invio, Esc | Passaggio del cursore, clic, rotellina | Croce direzionale, A, B | Pulsanti sullo schermo, o due tocchi sulla riga |
+| Boost (con la barra piena) | Spazio | Clic sinistro | A o X | Tocca la metà destra |
+| Pausa | Esc o P | — | Start | Pulsante in alto |
+| Schermo intero | F11 o Alt+Invio | — | — | — |
+| Screenshot | F2 | — | — | — |
+| Registrare un video (serve ffmpeg) | F3 | — | — | — |
 
 Il controllo si sceglie in **Opzioni**. L'angolo di uscita dipende dal punto della racchetta
 in cui la palla colpisce: colpisci con il bordo per tiri angolati. Ogni colpo carica la barra

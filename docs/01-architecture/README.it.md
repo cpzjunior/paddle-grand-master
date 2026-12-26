@@ -53,7 +53,8 @@ Perché è importante:
 | `Scenes/Tournament/` | Schermate di profilo, elenco delle fasi, tabellone e trofeo | Applicazione |
 | `UI/` | Il componente `Menu`, usato da tutte le schermate | Componenti di interfaccia |
 | `Rendering/` | Disegno di forme e testi, temi di colore | Infrastruttura (output) |
-| `Input/` | Tastiera, mouse, gamepad e testo digitato | Infrastruttura (input) |
+| `Input/` | Tastiera, mouse, gamepad, tocco e testo digitato | Infrastruttura (input) |
+| `Platform/` | Ciò che cambia tra desktop, browser e Android | Adattatori (porte) |
 | `Audio/`, `Audio/Music/` | Effetti e musica sintetizzati dal codice | Infrastruttura |
 | `Localization/` | Traduzioni lette da `Content/Lang/*.json` | Infrastruttura |
 | `Settings/` | Preferenze e carriera salvate in JSON | Infrastruttura (persistenza) |
@@ -61,6 +62,25 @@ Perché è importante:
 
 Il gioco ha un unico progetto: i livelli sono separati per cartella e namespace, non per
 assembly. Per un gioco di queste dimensioni basta e mantiene la compilazione semplice.
+
+## Un gioco, più piattaforme
+
+`Platform/IGamePlatform.cs` elenca tutto ciò che cambia tra i sistemi: dove vanno i salvataggi,
+se il gioco può chiudersi, quali controlli esistono, come si scrive un nome. Le scene fanno
+domande ("posso uscire?") e non controllano mai su quale sistema si trovano.
+
+| Progetto | Classe di piattaforma | Salvataggi | Resta fuori |
+|---|---|---|---|
+| `src/PaddleGrandMaster` | `DesktopPlatform` | File | — |
+| `src/PaddleGrandMaster.Web` | `WebPlatform` | `localStorage` del browser | Catture, "Esci" |
+| `src/PaddleGrandMaster.Android` | `AndroidPlatform` | File dell'applicazione | Catture, opzioni della finestra |
+
+I progetti web e Android includono i file del progetto desktop, invece di fare riferimento a
+una libreria, perché ognuno compila con un pacchetto MonoGame diverso.
+
+I controlli touch seguono la stessa idea: `TouchPaddle` non conosce dispositivi, quindi i test giocano con dita
+inventate, e `TouchLayout` dice dov'è ogni cosa, per il disegno e per l'input. Il campo è diviso in due metà,
+invece di avere pulsanti piccoli, perché gli occhi restano sulla palla.
 
 ## Cosa cambia rispetto a un'applicazione aziendale
 

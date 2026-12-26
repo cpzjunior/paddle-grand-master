@@ -53,7 +53,8 @@ Por que isso importa:
 | `Scenes/Tournament/` | Telas de perfil, lista de etapas, chaveamento e troféu | Aplicação |
 | `UI/` | O componente `Menu`, usado por todas as telas | Componentes de interface |
 | `Rendering/` | Desenho de formas e textos, temas de cores | Infraestrutura (saída) |
-| `Input/` | Teclado, mouse, gamepad e texto digitado | Infraestrutura (entrada) |
+| `Input/` | Teclado, mouse, gamepad, toque e texto digitado | Infraestrutura (entrada) |
+| `Platform/` | O que muda entre desktop, navegador e Android | Adaptadores (portas) |
 | `Audio/`, `Audio/Music/` | Efeitos e música sintetizados por código | Infraestrutura |
 | `Localization/` | Traduções lidas de `Content/Lang/*.json` | Infraestrutura |
 | `Settings/` | Preferências e carreira salvas em JSON | Infraestrutura (persistência) |
@@ -61,6 +62,25 @@ Por que isso importa:
 
 O jogo tem um único projeto: as camadas são separadas por pasta e namespace, não por
 assembly. Para um jogo deste tamanho isso basta e mantém a compilação simples.
+
+## Um jogo, várias plataformas
+
+`Platform/IGamePlatform.cs` lista tudo o que muda entre os sistemas: onde ficam os saves, se o
+jogo pode fechar, se ele roda em uma janela, quais controles existem. As cenas fazem
+perguntas ("posso sair?") e nunca verificam em que sistema estão.
+
+| Projeto | Classe de plataforma | Saves | Fica de fora |
+|---|---|---|---|
+| `src/PaddleGrandMaster` | `DesktopPlatform` | Arquivos | — |
+| `src/PaddleGrandMaster.Web` | `WebPlatform` | `localStorage` do navegador | Capturas, "Sair" |
+| `src/PaddleGrandMaster.Android` | `AndroidPlatform` | Arquivos do aplicativo | Capturas, opções de janela |
+
+Os projetos web e Android incluem os arquivos do projeto de desktop, em vez de referenciar uma
+biblioteca, porque cada um compila com um pacote diferente do MonoGame.
+
+Os controles de toque seguem a mesma ideia: `TouchPaddle` não conhece dispositivos, então os testes jogam com
+dedos inventados, e `TouchLayout` diz onde fica cada coisa, tanto para o desenho quanto para a entrada. A
+quadra é dividida em duas metades, em vez de ter botões pequenos, porque os olhos ficam na bola.
 
 ## O que muda em relação a uma aplicação corporativa
 

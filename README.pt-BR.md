@@ -59,8 +59,16 @@ Clique numa imagem para abrir o vídeo.
 
 ## Requisitos
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- Windows, Linux ou macOS (MonoGame DesktopGL)
+O jogo de desktop só precisa do [.NET 10 SDK](https://dotnet.microsoft.com/download). As outras
+versões são opcionais:
+
+| Versão | Projeto | MonoGame | O que instalar além do .NET |
+|---|---|---|---|
+| Desktop (Windows, Linux, macOS) | `src/PaddleGrandMaster` | DesktopGL 3.8.6.1 | Nada |
+| Navegador | `src/PaddleGrandMaster.Web` | WebGL2 3.8.7-preview.1 (uma prévia) | Workload `wasm-tools` |
+| Android 9 ou mais novo | `src/PaddleGrandMaster.Android` | Android 3.8.6.1 | Workload `android`, Android SDK e um JDK |
+
+Os comandos estão em [Gerar as versões de navegador e Android](docs/03-how-to/README.pt-BR.md#gerar-as-versões-de-navegador-e-android).
 
 ## Como rodar
 
@@ -74,15 +82,15 @@ Na primeira compilação, o projeto restaura as ferramentas de conteúdo do Mono
 
 ## Como jogar
 
-| | Teclado | Mouse | Gamepad |
-|---|---|---|---|
-| Mover a raquete | W/S ou setas | Mover para cima e para baixo | Analógico esquerdo ou direcional |
-| Menus | Setas, Enter, Esc | Passar o cursor, clicar, rolar a roda | Direcional, A, B |
-| Boost (com a barra cheia) | Espaço | Clique esquerdo | A ou X |
-| Pausar | Esc ou P | — | Start |
-| Tela cheia | F11 ou Alt+Enter | — | — |
-| Screenshot | F2 | — | — |
-| Gravar vídeo (precisa do ffmpeg) | F3 | — | — |
+| | Teclado | Mouse | Gamepad | Toque |
+|---|---|---|---|---|
+| Mover a raquete | W/S ou setas | Mover para cima e para baixo | Analógico esquerdo ou direcional | Dedo na metade esquerda |
+| Menus | Setas, Enter, Esc | Passar o cursor, clicar, rolar a roda | Direcional, A, B | Botões na tela, ou dois toques na linha |
+| Boost (com a barra cheia) | Espaço | Clique esquerdo | A ou X | Toque na metade direita |
+| Pausar | Esc ou P | — | Start | Botão no alto |
+| Tela cheia | F11 ou Alt+Enter | — | — | — |
+| Screenshot | F2 | — | — | — |
+| Gravar vídeo (precisa do ffmpeg) | F3 | — | — | — |
 
 O controle é escolhido em **Opções**. O ângulo de saída depende do ponto da raquete onde a
 bola bate: rebata com a ponta para mandar bolas anguladas. Cada rebatida enche a barra de

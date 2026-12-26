@@ -126,8 +126,10 @@ public class JsonFileStoreTests : IDisposable
 
     private string FilePath(string name) => Path.Combine(_directory, name);
 
+    private FileSaves Storage() => new(new SaveFolder(_directory, IsTemporary: false));
+
     private JsonFileStore<GameSettings> SettingsStore() =>
-        new(FilePath("settings.json"), settings => settings.Sanitize(LanguageCatalog.Codes));
+        new(Storage(), "settings.json", settings => settings.Sanitize(LanguageCatalog.Codes));
 
     public void Dispose()
     {
@@ -205,7 +207,7 @@ public class JsonFileStoreTests : IDisposable
     [Fact]
     public void Career_round_trip_keeps_profile_titles_and_run()
     {
-        var store = new JsonFileStore<CareerProgress>(FilePath("career.json"));
+        var store = new JsonFileStore<CareerProgress>(Storage(), "career.json");
         var career = new CareerProgress { Profile = new PlayerProfile("Ana", "BR") };
         career.Titles.Add(TournamentStage.Regional);
         career.CurrentRun = new StageRun { Stage = TournamentStage.National, Seed = 42, RoundsWon = 1 };
@@ -269,7 +271,7 @@ public class SaveFolderTests : IDisposable
     public void Without_any_place_saves_are_temporary_but_still_work()
     {
         var folder = SaveFolder.Choose(new[] { () => string.Empty }, Place("temporary"));
-        var store = new JsonFileStore<GameSettings>(folder.PathOf("settings.json"));
+        var store = new JsonFileStore<GameSettings>(new FileSaves(folder), "settings.json");
 
         store.Save(new GameSettings { MusicVolume = 10 });
 

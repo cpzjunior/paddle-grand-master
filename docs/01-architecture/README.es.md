@@ -53,7 +53,8 @@ Por qué importa:
 | `Scenes/Tournament/` | Pantallas de perfil, lista de etapas, cuadro y trofeo | Aplicación |
 | `UI/` | El componente `Menu`, usado por todas las pantallas | Componentes de interfaz |
 | `Rendering/` | Dibujo de formas y textos, temas de colores | Infraestructura (salida) |
-| `Input/` | Teclado, ratón, mando y texto escrito | Infraestructura (entrada) |
+| `Input/` | Teclado, ratón, mando, pantalla táctil y texto escrito | Infraestructura (entrada) |
+| `Platform/` | Lo que cambia entre escritorio, navegador y Android | Adaptadores (puertos) |
 | `Audio/`, `Audio/Music/` | Efectos y música sintetizados por código | Infraestructura |
 | `Localization/` | Traducciones leídas de `Content/Lang/*.json` | Infraestructura |
 | `Settings/` | Preferencias y carrera guardadas en JSON | Infraestructura (persistencia) |
@@ -61,6 +62,25 @@ Por qué importa:
 
 El juego tiene un único proyecto: las capas se separan por carpeta y namespace, no por
 assembly. Para un juego de este tamaño es suficiente y mantiene la compilación simple.
+
+## Un juego, varias plataformas
+
+`Platform/IGamePlatform.cs` enumera todo lo que cambia entre sistemas: dónde se guardan las
+partidas, si el juego puede cerrarse, qué controles existen, cómo se escribe un nombre. Las
+escenas hacen preguntas ("¿puedo salir?") y nunca comprueban en qué sistema están.
+
+| Proyecto | Clase de plataforma | Partidas | Queda fuera |
+|---|---|---|---|
+| `src/PaddleGrandMaster` | `DesktopPlatform` | Archivos | — |
+| `src/PaddleGrandMaster.Web` | `WebPlatform` | `localStorage` del navegador | Capturas, "Salir" |
+| `src/PaddleGrandMaster.Android` | `AndroidPlatform` | Archivos de la aplicación | Capturas, opciones de ventana |
+
+Los proyectos web y Android incluyen los archivos del proyecto de escritorio, en lugar de
+referenciar una biblioteca, porque cada uno compila con un paquete distinto de MonoGame.
+
+Los controles táctiles siguen la misma idea: `TouchPaddle` no conoce dispositivos, así que las pruebas juegan
+con dedos inventados, y `TouchLayout` dice dónde está cada cosa, para el dibujo y para la entrada. La pista
+se divide en dos mitades, en lugar de tener botones pequeños, porque los ojos siguen la bola.
 
 ## Qué cambia respecto a una aplicación empresarial
 

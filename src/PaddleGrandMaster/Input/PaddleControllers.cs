@@ -16,6 +16,7 @@ public static class PaddleControllerFactory
     {
         ControlScheme.Mouse => new MousePaddleController(input),
         ControlScheme.Gamepad => new GamePadPaddleController(input),
+        ControlScheme.Touch => new TouchPaddleController(input),
         _ => new KeyboardPaddleController(input),
     };
 }
@@ -69,6 +70,23 @@ public sealed class MousePaddleController : IPaddleController
     /// <inheritdoc />
     public PaddleCommand GetCommand(IMatchView match, Side side, float deltaSeconds) =>
         PaddleCommand.MoveTo(_input.MousePosition.Y) with { UseBoost = _input.LeftClicked };
+}
+
+/// <summary>The paddle goes to the height of a finger (see <see cref="TouchPaddle"/>).</summary>
+public sealed class TouchPaddleController : IPaddleController
+{
+    private readonly InputState _input;
+    private readonly TouchPaddle _paddle = new();
+
+    /// <summary>Creates the controller.</summary>
+    /// <param name="input">Shared input snapshot.</param>
+    public TouchPaddleController(InputState input)
+    {
+        _input = input;
+    }
+
+    /// <inheritdoc />
+    public PaddleCommand GetCommand(IMatchView match, Side side, float deltaSeconds) => _paddle.Read(_input.Touches);
 }
 
 /// <summary>

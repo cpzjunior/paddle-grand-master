@@ -57,8 +57,16 @@ Click an image to open the video.
 
 ## Requirements
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- Windows, Linux or macOS (MonoGame DesktopGL)
+The desktop game only needs the [.NET 10 SDK](https://dotnet.microsoft.com/download). The other
+versions are optional:
+
+| Version | Project | MonoGame | Install besides .NET |
+|---|---|---|---|
+| Desktop (Windows, Linux, macOS) | `src/PaddleGrandMaster` | DesktopGL 3.8.6.1 | Nothing |
+| Browser | `src/PaddleGrandMaster.Web` | WebGL2 3.8.7-preview.1 (a preview) | `wasm-tools` workload |
+| Android 9 or newer | `src/PaddleGrandMaster.Android` | Android 3.8.6.1 | `android` workload, Android SDK and a JDK |
+
+The commands are in [Build the browser and Android versions](docs/03-how-to/README.md#build-the-browser-and-android-versions).
 
 ## Run
 
@@ -72,15 +80,15 @@ builds the fonts.
 
 ## How to play
 
-| | Keyboard | Mouse | Gamepad |
-|---|---|---|---|
-| Move the paddle | W/S or arrows | Move up and down | Left stick or D-pad |
-| Menus | Arrows, Enter, Esc | Hover, click, wheel | D-pad, A, B |
-| Boost (when the bar is full) | Space | Left click | A or X |
-| Pause | Esc or P | — | Start |
-| Fullscreen | F11 or Alt+Enter | — | — |
-| Screenshot | F2 | — | — |
-| Record video (needs ffmpeg) | F3 | — | — |
+| | Keyboard | Mouse | Gamepad | Touch |
+|---|---|---|---|---|
+| Move the paddle | W/S or arrows | Move up and down | Left stick or D-pad | Finger on the left half |
+| Menus | Arrows, Enter, Esc | Hover, click, wheel | D-pad, A, B | Buttons on the screen, or two taps on the row |
+| Boost (when the bar is full) | Space | Left click | A or X | Tap the right half |
+| Pause | Esc or P | — | Start | Button at the top |
+| Fullscreen | F11 or Alt+Enter | — | — | — |
+| Screenshot | F2 | — | — | — |
+| Record video (needs ffmpeg) | F3 | — | — | — |
 
 Choose the control scheme in **Options**. The bounce angle depends on where the ball hits
 your paddle: hit it with the edge to send sharp shots. Every return charges your **boost**

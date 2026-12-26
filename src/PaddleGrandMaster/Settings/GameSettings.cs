@@ -15,6 +15,9 @@ public enum ControlScheme
 
     /// <summary>Left stick or D-pad.</summary>
     Gamepad,
+
+    /// <summary>A finger on the left half; a tap on the right half arms the boost.</summary>
+    Touch,
 }
 
 /// <summary>Color scheme of the whole game. The actual colors live in <c>Rendering/Themes.cs</c>.</summary>

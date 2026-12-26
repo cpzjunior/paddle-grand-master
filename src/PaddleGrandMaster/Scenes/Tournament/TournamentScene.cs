@@ -80,7 +80,7 @@ public sealed class TournamentScene : Scene
             CourtDrawing.DrawFooter(renderer, description, 600f);
         }
 
-        CourtDrawing.DrawFooter(renderer, Text.Get("menu.hint"));
+        CourtDrawing.DrawFooter(renderer, Services.Hint("menu.hint"));
 
         if (_confirmingReset)
         {
